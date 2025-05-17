@@ -1,7 +1,7 @@
 import React from 'react'
 const Solutions = () => {
   return (
-    <section className="w-full bg-gray-100 py-26 px-6 md:px-16">
+    <section id='solutions' className="w-full bg-gray-100 py-26 px-6 md:px-16">
       <div className="mx-auto">
         <div className="text-center mb-12">
           <p className="text-gray-600 text-sm tracking-wider mb-2">EXPLORE</p>

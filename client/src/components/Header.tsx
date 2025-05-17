@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link as ScrollLink } from "react-scroll";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -21,18 +22,19 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-16 py-4 flex items-center justify-between">
         {/* Logo */}
         <a href="/" className="flex items-center space-x-2">
-          <img
-            src="/logo1.png"
-            alt="PNY.lk Logo"
-            className="h-8 w-auto"
-          />
+          <img src="/logo1.png" alt="PNY.lk Logo" className="h-8 w-auto" />
         </a>
 
         {/* Navigation */}
         <nav className="hidden md:flex space-x-8 text-white font-medium text-sm">
-          <a href="#solutions" className="hover:text-gray-300 transition">
+          <ScrollLink
+            to="solutions"
+            smooth={true}
+            duration={600}
+            className="hover:text-gray-300 transition cursor-pointer"
+          >
             Solutions
-          </a>
+          </ScrollLink>
           <a href="#shop" className="hover:text-gray-300 transition">
             Shop
           </a>
