@@ -12,9 +12,8 @@ import Partners from '../components/Partners'
 const Home = () => {
   return (
     <div>
-
-      <Hero />
       <Header />
+      <Hero />
       <Solutions />
       <WhyPNY />
       <PCComponents />

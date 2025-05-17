@@ -1,10 +1,10 @@
-import "./App.css";
 import Home from "./pages/Home";
+import './index.css'
 
 function App() {
   return (
    
-      <div className="min-h-screen min-w-screen bg-white">
+      <div className="min-h-screen bg-white">
         <Home />
       </div>
    
