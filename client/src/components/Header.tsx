@@ -59,7 +59,7 @@ const Header = () => {
         <div className="hidden md:block">
           <a
             href="#become-dealer"
-            className="font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-100 hover:bg-gray-300"
+            className="inline-block z-10 font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
           >
             Become Dealer
           </a>
