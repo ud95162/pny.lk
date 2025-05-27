@@ -84,15 +84,31 @@ const Solutions = () => {
          <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
           <div className="flex flex-col md:flex-row relative group min-h-[280px] md:min-h-[320px]">
             <div className="md:w-1/2 bg-gradient-to-r to-white">
+              {/* Show /33.png on desktop, /tab3.png on tablet, nothing on mobile */}
+              {/* Tablet only */}
               <div
-                className="hidden sm:block absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg md:block"
-                style={{
-                  backgroundImage: "url('/33.png')",
-                  backgroundRepeat: 'no-repeat',
-                  backgroundPosition: 'left center',
-                  backgroundSize: 'contain',
-                }}
+              className="hidden md:block lg:hidden absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg"
+              style={{
+                backgroundImage: "url('/sol3.png')",
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'left center',
+                backgroundSize: 'contain',
+              }}
               />
+              {/* Desktop only */}
+              <div
+              className="hidden lg:block absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg"
+              style={{
+                backgroundImage: "url('/sol2.png')",
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'left center',
+                backgroundSize: 'contain',
+              }}
+              />
+              {/* Align text to right only on tablet */}
+              <div className="hidden md:flex lg:hidden h-full items-center justify-end pr-8">
+              <div className="text-right w-full"></div>
+              </div>
             </div>
             <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-center flex-1 z-10 ">
               <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 md:py-3 px-4 md:px-8">
