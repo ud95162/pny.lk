@@ -28,10 +28,10 @@ const Hero = () => {
       />
 
       {/* Overlay Content */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent flex items-center justify-center z-10">
-        <div className="text-white text-left max-w-3xl space-y-4 px-4">
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent flex items-end justify-start z-10 px-13 pb-15">
+        <div className="text-white text-left max-w-3xl space-y-4">
           {/* Image Row */}
-          <div className="flex items-center justify-left space-x-6">
+          <div className="flex items-center space-x-6">
             <img
               src="/logo1.png"
               alt="Left NVIDIA Logo"
@@ -49,7 +49,9 @@ const Hero = () => {
           <h1 className="font-['Roboto'] font-semibold text-[16px] md:text-5xl">
             PNY GEFORCE RTX™ 50 Series
           </h1>
-          <p className="font-['Roboto'] font-medium text-[17px]">Game Changer</p>
+          <p className="font-['Roboto'] font-medium text-[17px]">
+            Game Changer
+          </p>
           <a
             href="#explore"
             className="inline-block bg-white text-black font-semibold px-6 py-2 mt-2 rounded shadow hover:bg-gray-200 transition"
