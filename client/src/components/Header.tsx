@@ -19,7 +19,7 @@ const Header = () => {
         scrolled ? "bg-black/80 shadow-md backdrop-blur" : "bg-transparent"
       }`}
     >
-      <div className="max-w-20xl mx-auto px-6 md:px-[40px] py-[40px] flex items-center justify-between">
+      <div className="max-w-20xl mx-auto px-6 md:px-[40px] mt-[20px] mb-[10px] flex items-center justify-between">
         {/* Left section: Logo */}
         <a href="/" className="flex items-center space-x-2">
           <img src="/logo1.png" alt="PNY.lk Logo" className="h-8 w-auto" />

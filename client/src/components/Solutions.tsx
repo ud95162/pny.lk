@@ -15,7 +15,7 @@ const Solutions = () => {
           {/* Consumer Card */}
           <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]">
             <div className="flex flex-col md:flex-row">
-              <div className="p-8 flex flex-col justify-center flex-1">
+              <div className="p-8 flex flex-col justify-center flex-1 z-10">
                 <h3 className="text-2xl font-bold mb-2">Consumer</h3>
                 <p className="text-sm text-gray-600 uppercase tracking-wider mb-4">
                   PRODUCTS
@@ -28,7 +28,7 @@ const Solutions = () => {
                   Learn More
                 </button>
               </div>
-              <div className="md:w-1/2 bg-red-600">
+              <div className="md:w-1/2 z-0 ">
                 <img
                   src="/11.png"
                   alt="Consumer Products"
@@ -53,7 +53,7 @@ const Solutions = () => {
                   Learn More
                 </button>
               </div>
-              <div className="md:w-1/2 bg-blue-900">
+              <div className="md:w-1/2 ">
                 <img
                   src="/22.png"
                   alt="Professional Solutions"

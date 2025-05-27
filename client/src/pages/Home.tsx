@@ -15,7 +15,7 @@ const Home = () => {
       <Header />
       <Hero />
       <Solutions />
-      <WhyPNY />
+      <WhyPNY /> 
       <PCComponents />
       <JoinPNY />
       <Partners />
