@@ -1,19 +1,19 @@
 import React from 'react'
 const WhyPNY = () => {
   return (
-    <section className="relative w-full  min-h-[300px] overflow-hidden">
+    <section className="relative w-full min-h-[300px] overflow-hidden">
       {/* Background Image with Overlay */}
-    <div className="absolute inset-0 z-0 h-[500px]">
-      <img
-        src="/Image2.png"
-        alt="PNY Products Background"
-        className="w-full h-full object-cover"
-      />
-      <div className="absolute inset-0 bg-black/40" />
-    </div>
+      <div className="absolute inset-0 z-0 h-[500px]">
+        <img
+          src="/Image2.png"
+          alt="PNY Products Background"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
       {/* Content */}
-      <div className="relative z-10  max-w-7xl mx-auto px-6 md:px-10 py-24 min-h-[500px] flex flex-col justify-center">
-        <div className="max-w-2xl">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 py-24 min-h-[500px] flex flex-col justify-center">
+        <div className="max-w-2xl text-center md:text-center lg:text-left">
           <h2 className="text-white text-4xl md:text-5xl font-bold mb-4 font-['Roboto',sans-serif]">
             WHY PNY?
           </h2>
