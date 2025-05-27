@@ -20,7 +20,7 @@ const Solutions = () => {
             <div className="flex flex-col md:flex-row relative group min-h-[240px] sm:min-h-[280px] md:min-h-[320px]">
               <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%]">
                 <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8">
-                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0">
+                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0 ">
                     Consumer
                   </h3>
                   <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
@@ -35,9 +35,9 @@ const Solutions = () => {
                   </button>
                 </div>
               </div>
-              {/* Background image that scales up towards the left from top to bottom on hover */}
+              {/* Background image - hidden on mobile, visible on tablet+ */}
               <div
-                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
+                className="hidden sm:block absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-50 md:opacity-100"
                 style={{
                   backgroundImage: "url('/11.png')",
                   backgroundRepeat: 'no-repeat',
@@ -67,9 +67,9 @@ const Solutions = () => {
                   </button>
                 </div>
               </div>
-              {/* Background image that scales up towards the left from top to bottom on hover */}
+              {/* Background image - hidden on mobile, visible on tablet+ */}
               <div
-                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
+                className="hidden sm:block absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-50 md:opacity-100"
                 style={{
                   backgroundImage: "url('/22.png')",
                   backgroundRepeat: 'no-repeat',
@@ -80,12 +80,12 @@ const Solutions = () => {
             </div>
           </div>
         </div>
-        {/* Gaming Card - Full Width */}
-        <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
-          <div className="flex flex-col md:flex-row relative group min-h-[240px] sm:min-h-[280px] md:min-h-[320px]">
+        {/* Gaming Card - Full Width with improved tablet layout */}
+         <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
+          <div className="flex flex-col md:flex-row relative group min-h-[280px] md:min-h-[320px]">
             <div className="md:w-1/2 bg-gradient-to-r to-white">
               <div
-                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
+                className="hidden sm:block absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg md:block"
                 style={{
                   backgroundImage: "url('/33.png')",
                   backgroundRepeat: 'no-repeat',
@@ -94,19 +94,19 @@ const Solutions = () => {
                 }}
               />
             </div>
-            <div className="p-4 py-4 sm:p-6 sm:py-6 md:p-8 md:py-8 flex flex-col justify-center flex-1 z-10">
-              <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8">
-                <h3 className="font-['Roboto'] font-semibold text-lg sm:text-xl md:text-[24px] mb-2">
+            <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-center flex-1 z-10 ">
+              <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 md:py-3 px-4 md:px-8">
+                <h3 className="font-['Roboto'] font-semibold text-xl md:text-[24px] mb-2 ">
                   Gaming
                 </h3>
-                <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-4">
+                <p className="font-['Roboto'] font-normal text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-4">
                   UNCOMPROMISING QUALITY
                 </p>
-                <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
+                <p className="text-gray-700 mb-4 md:mb-6 ">
                   PNY Gaming Solutions provides you the ultimate gaming
                   experience.
                 </p>
-                <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                <button className="bg-black text-white px-4 md:px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-sm">
                   Learn More
                 </button>
               </div>
