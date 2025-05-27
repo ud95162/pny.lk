@@ -26,7 +26,7 @@ const PCComponents = () => {
   ];
 
   return (
-    <section className="bg-[#f5f5f5] py-16 px-8 md:px-16">
+    <section id="shop" className="bg-[#f5f5f5] py-22 px-8 md:px-16">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -69,7 +69,7 @@ const PCComponents = () => {
                 </p>
                 <Link to={'/shopNow'}>
                 <button
-                  className="bg-black text-white text-sm px-5 py-2 rounded hover:bg-gray-800 transition z-10 cursor-pointer"
+                  className="bg-black text-white text-sm px-5 py-2 rounded  transition z-10 cursor-pointer duration-300 hover:scale-110"
                  
                 >
                   Shop Now
