@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const PCComponents = () => {
   const products = [
     {
@@ -41,17 +43,18 @@ const PCComponents = () => {
           {products.map((product, index) => (
             <div
               key={index}
-              className="bg-white rounded-xl shadow p-8 pt-0 relative overflow-hidden"
+              className="bg-white rounded-xl shadow p-8 pt-0 relative overflow-hidden group"
             >
               {/* Top-right image */}
-                <div className="absolute top-0 right-0 ">
+                <div className="absolute top-0 right-0 group">
                   <img
                     src={product.image}
                     alt={product.title}
-                    className="h-32 object-contain transition-all duration-700 hover:h-43 hover:w-43"
+                    className="h-32 object-contain transition-all duration-700 group-hover:h-43 group-hover:w-43"
                     style={{ width: 'auto' }}
                   />
                 </div>
+                
 
               {/* Text Content */}
               <div className="pt-46">
@@ -64,9 +67,14 @@ const PCComponents = () => {
                 <p className="font-['Roboto'] text-[14px]  text-gray-600 mb-6">
                   {product.description}
                 </p>
-                <button className="bg-black text-white text-sm px-5 py-2 rounded hover:bg-gray-800 transition">
+                <Link to={'/shopNow'}>
+                <button
+                  className="bg-black text-white text-sm px-5 py-2 rounded hover:bg-gray-800 transition z-10 cursor-pointer"
+                 
+                >
                   Shop Now
                 </button>
+                </Link>
               </div>
             </div>
           ))}
