@@ -1,11 +1,34 @@
 import React, { useState, useEffect } from "react";
 
 const banners = [
-  "/BannerImg1.png",
-  "/BannerImg2.png",
-  "/BannerImg3.png",
-  "/BannerImg4.png",
-  "/BannerImg5.png",
+  {
+    img: "/BannerImg1.png",
+    leftLogo: "/logo1.png",
+    midleimg: "/line.png",
+    rightLogo: "/GeForce_RTX_Studio.png",
+  },
+  {
+    img: "/BannerImg2.png",
+     leftLogo: "/logo1.png",
+     midleimg: "/line.png",
+    rightLogo: "/GeForce_RTX_Studio.png",
+  },
+  {
+    img: "/BannerImg3.png",
+    leftLogo: "/logo1.png",
+    
+  },
+  {
+    img: "/BannerImg4.png",
+    leftLogo: "/Group.png",
+    midleimg: "/line.png",
+    rightLogo: "/NVIDIA-lockup-RTX-PRO.png",
+  },
+  {
+    img: "/BannerImg5.png",
+    leftLogo: "/logo1.png",
+   
+  },
 ];
 
 const Hero = () => {
@@ -22,7 +45,7 @@ const Hero = () => {
     <div className="relative w-full h-screen overflow-hidden">
       {/* Background Image */}
       <img
-        src={banners[current]}
+        src={banners[current].img}
         alt={`Banner ${current + 1}`}
         className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 z-0"
       />
@@ -33,14 +56,18 @@ const Hero = () => {
           {/* Image Row */}
           <div className="flex items-center space-x-6">
             <img
-              src="/logo1.png"
+              src={banners[current].leftLogo}
               alt="Left NVIDIA Logo"
               className="w-32 md:w-40"
             />
-            <div className="w-[2px] h-12 bg-green-500" />
+           <img
+              src={banners[current].midleimg}
+              
+              className="w-1 h-15"
+            />
             <img
-              src="/GeForce_RTX_Studio.png"
-              alt="Right NVIDIA Logo"
+              src={banners[current].rightLogo}
+              
               className="w-32 md:w-40"
             />
           </div>
