@@ -15,18 +15,20 @@ const Solutions = () => {
           {/* Consumer Card */}
           <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
             <div className="flex flex-col md:flex-row relative group">
-              <div className="px-8 py-5 flex flex-col justify-center flex-1 z-10">
-                <h3 className="font-['Roboto'] font-semibold text-[24px]  mb-2">Consumer</h3>
+              <div className="px-8 py-8 flex flex-col justify-center flex-1 z-10 max-w-[62%] ">
+                                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 ">
+                <h3 className="font-['Roboto'] font-semibold text-[20px]  mb-0">Consumer</h3>
                 <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
                   PRODUCTS
                 </p>
-                <p className="text-gray-700 mb-6 max-w-[55%]">
+                <p className="text-gray-700 mb-6 text-sm">
                   PNY Consumer Solutions provides you with quality products that
-                  are reliable, affordable, and geared toward your needs.
+                  are reliable, affordable & geared toward your needs.
                 </p>
                 <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
                   Learn More
                 </button>
+                </div>
               </div>
               {/* Background image that scales up towards the left from top to bottom on hover */}
               <div
@@ -42,20 +44,22 @@ const Solutions = () => {
           </div>
 
           {/* Professional Card */}
-          <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
-            <div className="flex flex-col md:flex-row relative group">
-              <div className="px-8 py-5 flex flex-col justify-center flex-1 z-10">
-                <h3 className="font-['Roboto'] font-semibold text-[24px] mb-2">Professional</h3>
+          <div className="bg-white rounded-lg overflow-hidden shadow-lg  group">
+            <div className="flex flex-col md:flex-row relative group ">
+              <div className="px-8 py-8 flex flex-col justify-center flex-1 z-10 max-w-[62%] ">
+                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 g ">
+                <h3 className="font-['Roboto'] font-semibold text-[20px] mb-0">Professional</h3>
                 <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
                   PNY PRO
                 </p>
-                <p className="text-gray-700 mb-6 max-w-[55%]">
+                <p className="text-gray-700 mb-6 text-sm ">
                   PNY Professional Solutions provides you with powerful tools to
-                  manage heavy workloads. reliable & affordable
+                  manage heavy workloads.reliable & affordable
                 </p>
                 <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
                   Learn More
                 </button>
+                </div>
               </div>
               {/* Background image that scales up towards the left from top to bottom on hover */}
               <div
@@ -71,7 +75,7 @@ const Solutions = () => {
           </div>
         </div>
         {/* Gaming Card - Full Width */}
-        <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
+        <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
           <div className="flex flex-col md:flex-row relative group">
             <div className="md:w-1/2 bg-gradient-to-r to-white">
               <div
@@ -84,7 +88,8 @@ const Solutions = () => {
                 }}
               />
             </div>
-            <div className="p-8  flex flex-col justify-center flex-1 z-10">
+            <div className="p-8  flex flex-col justify-center flex-1 z-10 mr-15  ">
+              <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 ">
               <h3 className="font-['Roboto'] font-semibold text-[24px]  mb-2">Gaming</h3>
               <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-4">
                 UNCOMPROMISING QUALITY
@@ -96,6 +101,7 @@ const Solutions = () => {
               <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
                 Learn More
               </button>
+              </div>
             </div>
           </div>
         </div>
