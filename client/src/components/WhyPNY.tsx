@@ -5,11 +5,11 @@ const WhyPNY = () => {
       {/* Background Image with Overlay */}
     <div className="absolute inset-0 z-0 h-[500px]">
       <img
-        src="/BannerImg3.png"
+        src="/Image2.png"
         alt="PNY Products Background"
         className="w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-black/70" />
+      <div className="absolute inset-0 bg-black/40" />
     </div>
       {/* Content */}
       <div className="relative z-10  max-w-7xl mx-auto px-6 md:px-10 py-24 min-h-[500px] flex flex-col justify-center">

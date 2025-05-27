@@ -5,11 +5,11 @@ const JoinPNY = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/BannerImg3.png"
+          src="/Mask group.png"
           alt="World Network Map"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/10" />
       </div>
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 py-24 min-h-[500px] flex flex-col justify-center">

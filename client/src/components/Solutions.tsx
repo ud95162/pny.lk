@@ -13,11 +13,11 @@ const Solutions = () => {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Consumer Card */}
-          <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+          <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
             <div className="flex flex-col md:flex-row relative group">
-              <div className="p-8 flex flex-col justify-center flex-1 z-10">
-                <h3 className="text-2xl font-bold mb-2">Consumer</h3>
-                <p className="text-sm text-gray-600 uppercase tracking-wider mb-4">
+              <div className="px-8 py-5 flex flex-col justify-center flex-1 z-10">
+                <h3 className="font-['Roboto'] font-semibold text-[24px]  mb-2">Consumer</h3>
+                <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
                   PRODUCTS
                 </p>
                 <p className="text-gray-700 mb-6 max-w-[55%]">
@@ -42,11 +42,11 @@ const Solutions = () => {
           </div>
 
           {/* Professional Card */}
-          <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+          <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
             <div className="flex flex-col md:flex-row relative group">
-              <div className="p-8 flex flex-col justify-center flex-1 z-10">
-                <h3 className="text-2xl font-bold mb-2">Professional</h3>
-                <p className="text-sm text-gray-600 uppercase tracking-wider mb-4">
+              <div className="px-8 py-5 flex flex-col justify-center flex-1 z-10">
+                <h3 className="font-['Roboto'] font-semibold text-[24px] mb-2">Professional</h3>
+                <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
                   PNY PRO
                 </p>
                 <p className="text-gray-700 mb-6 max-w-[55%]">
@@ -71,18 +71,22 @@ const Solutions = () => {
           </div>
         </div>
         {/* Gaming Card - Full Width */}
-        <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:scale-[1.02]">
-          <div className="flex flex-col md:flex-row">
+        <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
+          <div className="flex flex-col md:flex-row relative group">
             <div className="md:w-1/2 bg-gradient-to-r to-white">
-              <img
-                src="/33.png"
-                alt="Gaming Solutions"
-                className="w-full h-full object-cover"
+              <div
+                className="absolute  inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg"
+                style={{
+                  backgroundImage: "url('/33.png')",
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "left center",
+                  backgroundSize: "contain",
+                }}
               />
             </div>
-            <div className="p-8 flex flex-col justify-center flex-1">
-              <h3 className="text-2xl font-bold mb-2">Gaming</h3>
-              <p className="text-sm text-gray-600 uppercase tracking-wider mb-4">
+            <div className="p-8  flex flex-col justify-center flex-1 z-10">
+              <h3 className="font-['Roboto'] font-semibold text-[24px]  mb-2">Gaming</h3>
+              <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-4">
                 UNCOMPROMISING QUALITY
               </p>
               <p className="text-gray-700 mb-6">
