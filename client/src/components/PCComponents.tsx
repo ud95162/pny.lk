@@ -29,7 +29,7 @@ const PCComponents = () => {
     <section className="bg-white text-white py-16 px-6 md:px-16">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <p className="text-gray-400 text-sm tracking-wider mb-2">SHOP</p>
+          <p className="font-['Roboto'] font-medium text-[24px] text-gray-400 tracking-wider mb-2">SHOP</p>
           <h2 className="text-4xl font-bold mb-12 font-['Roboto',sans-serif]">
             PC COMPONENTS
           </h2>

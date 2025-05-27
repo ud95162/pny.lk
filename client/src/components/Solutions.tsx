@@ -1,11 +1,13 @@
-import React from 'react'
+import React from "react";
 const Solutions = () => {
   return (
-    <section id='solutions' className="w-full bg-gray-100 py-26 px-6 md:px-16">
+    <section id="solutions" className="w-full bg-gray-100 py-26 px-6 md:px-16">
       <div className="mx-auto">
         <div className="text-center mb-12">
-          <p className="text-gray-600 text-sm tracking-wider mb-2">EXPLORE</p>
-          <h2 className="text-4xl font-bold text-gray-800">
+          <p className="font-['Roboto'] font-medium text-[24px] text-[#919191]  tracking-wider mb-2">
+            EXPLORE
+          </p>
+          <h2 className="font-['Roboto'] text-4xl font-bold text-[#606060]">
             OUR SOLUTIONS
           </h2>
         </div>
@@ -88,6 +90,6 @@ const Solutions = () => {
         </div>
       </div>
     </section>
-  )
-}
-export default Solutions
+  );
+};
+export default Solutions;
