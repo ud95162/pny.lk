@@ -90,6 +90,14 @@ const Solutions = () => {
         </div>
       </div>
     </section>
+
+    // <div className="absolute top-0 right-0 transition-transform duration-300 group-hover:-translate-x-8 group-hover:translate-y-8 hover:-translate-x-8 hover:translate-y-8 hover:scale-110">
+    //               <img
+    //                 src={product.image}
+    //                 alt={product.title}
+    //                 className="h-32 object-contain"
+    //               />
+    //             </div>
   );
 };
 export default Solutions;

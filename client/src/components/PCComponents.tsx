@@ -44,20 +44,21 @@ const PCComponents = () => {
               className="bg-white rounded-xl shadow p-8 pt-0 relative overflow-hidden"
             >
               {/* Top-right image */}
-              <div className="absolute top-0 right-0">
-                <img
-                  src={product.image}
-                  alt={product.title}
-                  className="h-32 object-contain"
-                />
-              </div>
+                <div className="absolute top-0 right-0 ">
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="h-32 object-contain transition-all duration-700 hover:h-43 hover:w-43"
+                    style={{ width: 'auto' }}
+                  />
+                </div>
 
               {/* Text Content */}
               <div className="pt-46">
                 <h3 className="font-['Roboto'] font-regular text-[30px]  text-black mb-1">
                   {product.title}
                 </h3>
-                <p className="font-['Roboto'] text-[14px] text-gray-600 font-semibold mb-6 ">
+                <p className="font-['Roboto'] text-[15px] text-gray-500 font-regular mb-6 ">
                   {product.subtitle}
                 </p>
                 <p className="font-['Roboto'] text-[14px]  text-gray-600 mb-6">
