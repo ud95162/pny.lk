@@ -5,7 +5,7 @@ const banners = [
   "/BannerImg2.png",
   "/BannerImg3.png",
   "/BannerImg4.png",
-  "/BannerImg5.png"
+  "/BannerImg5.png",
 ];
 
 const Hero = () => {
@@ -29,16 +29,27 @@ const Hero = () => {
 
       {/* Overlay Content */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent flex items-center justify-center z-10">
-        <div className="text-white text-center max-w-2xl space-y-4 px-4">
-          <img
-            src="/NVIDIA-lockup-RTX-PRO.png"
-            alt="NVIDIA RTX"
-            className="h-10 mx-auto"
-          />
-          <h1 className="text-3xl md:text-5xl font-bold">
+        <div className="text-white text-left max-w-3xl space-y-4 px-4">
+          {/* Image Row */}
+          <div className="flex items-center justify-left space-x-6">
+            <img
+              src="/logo1.png"
+              alt="Left NVIDIA Logo"
+              className="w-32 md:w-40"
+            />
+            <div className="w-[2px] h-12 bg-green-500" />
+            <img
+              src="/GeForce_RTX_Studio.png"
+              alt="Right NVIDIA Logo"
+              className="w-32 md:w-40"
+            />
+          </div>
+
+          {/* Text Content */}
+          <h1 className="font-['Roboto'] font-semibold text-[16px] md:text-5xl">
             PNY GEFORCE RTX™ 50 Series
           </h1>
-          <p className="text-lg md:text-xl">Game Changer</p>
+          <p className="font-['Roboto'] font-medium text-[17px]">Game Changer</p>
           <a
             href="#explore"
             className="inline-block bg-white text-black font-semibold px-6 py-2 mt-2 rounded shadow hover:bg-gray-200 transition"
