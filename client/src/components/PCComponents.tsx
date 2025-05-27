@@ -1,63 +1,69 @@
 const PCComponents = () => {
   const products = [
     {
-      title: 'GeForce Graphics Cards',
+      title: "GeForce Graphics Cards",
       subtitle: "RTX. IT'S ON.",
       description:
-        'Gamers demand the highest visual quality, and the AI-enhanced NVIDIA DLSS 4 technology.',
-      image:
-        '/SSD.png',
+        "Gamers demand the highest visual quality, and the AI-enhanced NVIDIA DLSS 4 technology.",
+      image: "/GraphicCard.png",
     },
     {
-      title: 'Solid State Drives',
-      subtitle: 'High Performance, Endurance And Reliability',
+      title: "Solid State Drives",
+      subtitle: "High Performance, Endurance And Reliability",
       description:
-        'Realize faster boot times, quicker application launches and better overall system performance.',
-      image:
-        '/RAM.png',
+        "Realize faster boot times, quicker application launches and better overall system performance.",
+      image: "/SSD.png",
     },
     {
-      title: 'PC Memory',
-      subtitle: 'Experience Peak Performance',
+      title: "PC Memory",
+      subtitle: "Experience Peak Performance",
       description:
-        'Upgrade your PC Memory to see low latency and power consumption, and extreme overclocking.',
-      image:
-        '/GraphicCard.png',
+        "Upgrade your PC Memory to see low latency and power consumption, and extreme overclocking.",
+      image: "/RAM.png",
     },
-  ]
+  ];
+
   return (
-    <section className="bg-white text-white py-16 px-6 md:px-16  mt-20 z-0">
+    <section className="bg-[#f5f5f5] py-16 px-8 md:px-16">
       <div className="max-w-7xl mx-auto">
+        {/* Header */}
         <div className="text-center mb-12">
-          <div className="text-center mb-12">
-          <p className="font-['Roboto'] font-medium text-[24px] text-[#919191]  tracking-wider mb-2">
-            EXPLORE
+          <p className="font-['Roboto'] font-medium text-[18px] text-[#919191] tracking-wider mb-2">
+            SHOP
           </p>
           <h2 className="font-['Roboto'] text-4xl font-bold text-[#606060]">
-            OUR SOLUTIONS
+            PC COMPONENTS
           </h2>
         </div>
-        </div>
+
+        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {products.map((product, index) => (
             <div
               key={index}
-              className="bg-white border border-gray-200 rounded-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+              className="bg-white rounded-xl shadow p-8 pt-0 relative overflow-hidden"
             >
-              <div className="aspect-w-16 aspect-h-9 mb-6">
+              {/* Top-right image */}
+              <div className="absolute top-0 right-0">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="w-full h-64 object-cover"
+                  className="h-32 object-contain"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="text-2xl font-bold mb-2">{product.title}</h3>
-                <p className="text-sm text-gray-600 uppercase tracking-wider mb-4">
+
+              {/* Text Content */}
+              <div className="pt-46">
+                <h3 className="font-['Roboto'] font-regular text-[30px]  text-black mb-1">
+                  {product.title}
+                </h3>
+                <p className="font-['Roboto'] text-[14px] text-gray-600 font-semibold mb-6 ">
                   {product.subtitle}
                 </p>
-                <p className="text-gray-500 mb-6">{product.description}</p>
-                <button className="bg-white text-black px-6 py-2 rounded-sm hover:bg-gray-200 transition-colors duration-200">
+                <p className="font-['Roboto'] text-[14px]  text-gray-600 mb-6">
+                  {product.description}
+                </p>
+                <button className="bg-black text-white text-sm px-5 py-2 rounded hover:bg-gray-800 transition">
                   Shop Now
                 </button>
               </div>
@@ -66,6 +72,7 @@ const PCComponents = () => {
         </div>
       </div>
     </section>
-  )
-}
-export default PCComponents
+  );
+};
+
+export default PCComponents;
