@@ -39,7 +39,7 @@ const PCComponents = () => {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {products.map((product, index) => (
             <div
               key={index}
@@ -50,7 +50,7 @@ const PCComponents = () => {
                   <img
                     src={product.image}
                     alt={product.title}
-                    className="h-32 object-contain transition-all duration-700 group-hover:h-43 group-hover:w-43"
+                    className="lg:h-32 object-contain transition-all duration-700 group-hover:h-43 group-hover:w-43"
                     style={{ width: 'auto' }}
                   />
                 </div>

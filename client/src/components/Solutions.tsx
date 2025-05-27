@@ -1,74 +1,80 @@
-import React from "react";
+import React from 'react'
 const Solutions = () => {
   return (
-    <section id="solutions" className="w-full bg-gray-100 py-26 px-6 md:px-16">
+    <section
+      id="solutions"
+      className="w-full bg-gray-100 py-12 sm:py-16 md:py-26 px-4 sm:px-6 md:px-16"
+    >
       <div className="mx-auto">
-        <div className="text-center mb-12">
-          <p className="font-['Roboto'] font-medium text-[24px] text-[#919191]  tracking-wider mb-2">
+        <div className="text-center mb-8 md:mb-12">
+          <p className="font-['Roboto'] font-medium text-lg sm:text-xl md:text-[24px] text-[#919191] tracking-wider mb-2">
             EXPLORE
           </p>
-          <h2 className="font-['Roboto'] text-4xl font-bold text-[#606060]">
+          <h2 className="font-['Roboto'] text-2xl sm:text-3xl md:text-4xl font-bold text-[#606060]">
             OUR SOLUTIONS
           </h2>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-6 md:mb-8">
           {/* Consumer Card */}
-          <div className="bg-white rounded-lg overflow-hidden shadow-lg ">
-            <div className="flex flex-col md:flex-row relative group">
-              <div className="px-8 py-8 flex flex-col justify-center flex-1 z-10 max-w-[62%] ">
-                                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 ">
-                <h3 className="font-['Roboto'] font-semibold text-[20px]  mb-0">Consumer</h3>
-                <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
-                  PRODUCTS
-                </p>
-                <p className="text-gray-700 mb-6 text-sm">
-                  PNY Consumer Solutions provides you with quality products that
-                  are reliable, affordable & geared toward your needs.
-                </p>
-                <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
-                  Learn More
-                </button>
+          <div className="bg-white rounded-lg overflow-hidden shadow-lg">
+            <div className="flex flex-col md:flex-row relative group min-h-[240px] sm:min-h-[280px] md:min-h-[320px]">
+              <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%]">
+                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8">
+                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0">
+                    Consumer
+                  </h3>
+                  <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
+                    PRODUCTS
+                  </p>
+                  <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
+                    PNY Consumer Solutions provides you with quality products
+                    that are reliable, affordable & geared toward your needs.
+                  </p>
+                  <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                    Learn More
+                  </button>
                 </div>
               </div>
               {/* Background image that scales up towards the left from top to bottom on hover */}
               <div
-                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg"
+                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
                 style={{
                   backgroundImage: "url('/11.png')",
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "right center",
-                  backgroundSize: "contain",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'right center',
+                  backgroundSize: 'contain',
                 }}
               />
             </div>
           </div>
-
           {/* Professional Card */}
-          <div className="bg-white rounded-lg overflow-hidden shadow-lg  group">
-            <div className="flex flex-col md:flex-row relative group ">
-              <div className="px-8 py-8 flex flex-col justify-center flex-1 z-10 max-w-[62%] ">
-                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 g ">
-                <h3 className="font-['Roboto'] font-semibold text-[20px] mb-0">Professional</h3>
-                <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-5">
-                  PNY PRO
-                </p>
-                <p className="text-gray-700 mb-6 text-sm ">
-                  PNY Professional Solutions provides you with powerful tools to
-                  manage heavy workloads.reliable & affordable
-                </p>
-                <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
-                  Learn More
-                </button>
+          <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
+            <div className="flex flex-col md:flex-row relative group min-h-[240px] sm:min-h-[280px] md:min-h-[320px]">
+              <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%]">
+                <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8">
+                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0">
+                    Professional
+                  </h3>
+                  <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
+                    PNY PRO
+                  </p>
+                  <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
+                    PNY Professional Solutions provides you with powerful tools
+                    to manage heavy workloads.reliable & affordable
+                  </p>
+                  <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                    Learn More
+                  </button>
                 </div>
               </div>
               {/* Background image that scales up towards the left from top to bottom on hover */}
               <div
-                className="absolute  inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg"
+                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
                 style={{
                   backgroundImage: "url('/22.png')",
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "right center",
-                  backgroundSize: "contain",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'right center',
+                  backgroundSize: 'contain',
                 }}
               />
             </div>
@@ -76,45 +82,39 @@ const Solutions = () => {
         </div>
         {/* Gaming Card - Full Width */}
         <div className="bg-white rounded-lg overflow-hidden shadow-lg group">
-          <div className="flex flex-col md:flex-row relative group">
+          <div className="flex flex-col md:flex-row relative group min-h-[240px] sm:min-h-[280px] md:min-h-[320px]">
             <div className="md:w-1/2 bg-gradient-to-r to-white">
               <div
-                className="absolute  inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg"
+                className="absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-left group-hover:scale-125 pointer-events-none rounded-lg opacity-30 sm:opacity-50 md:opacity-100"
                 style={{
                   backgroundImage: "url('/33.png')",
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "left center",
-                  backgroundSize: "contain",
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'left center',
+                  backgroundSize: 'contain',
                 }}
               />
             </div>
-            <div className="p-8  flex flex-col justify-center flex-1 z-10 mr-15  ">
-              <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-3 px-8 ">
-              <h3 className="font-['Roboto'] font-semibold text-[24px]  mb-2">Gaming</h3>
-              <p className="font-['Roboto'] font-notmal text-[16px] text-sm text-gray-500 uppercase tracking-wider mb-4">
-                UNCOMPROMISING QUALITY
-              </p>
-              <p className="text-gray-700 mb-6">
-                PNY Gaming Solutions provides you the ultimate gaming
-                experience.
-              </p>
-              <button className="bg-black text-white px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200">
-                Learn More
-              </button>
+            <div className="p-4 py-4 sm:p-6 sm:py-6 md:p-8 md:py-8 flex flex-col justify-center flex-1 z-10">
+              <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8">
+                <h3 className="font-['Roboto'] font-semibold text-lg sm:text-xl md:text-[24px] mb-2">
+                  Gaming
+                </h3>
+                <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-4">
+                  UNCOMPROMISING QUALITY
+                </p>
+                <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
+                  PNY Gaming Solutions provides you the ultimate gaming
+                  experience.
+                </p>
+                <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                  Learn More
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    // <div className="absolute top-0 right-0 transition-transform duration-300 group-hover:-translate-x-8 group-hover:translate-y-8 hover:-translate-x-8 hover:translate-y-8 hover:scale-110">
-    //               <img
-    //                 src={product.image}
-    //                 alt={product.title}
-    //                 className="h-32 object-contain"
-    //               />
-    //             </div>
-  );
-};
-export default Solutions;
+  )
+}
+export default Solutions
