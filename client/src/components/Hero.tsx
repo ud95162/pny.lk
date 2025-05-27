@@ -6,28 +6,36 @@ const banners = [
     leftLogo: "/logo1.png",
     midleimg: "/line.png",
     rightLogo: "/GeForce_RTX_Studio.png",
+    heading: "PNY GEFORCE RTX™ 50 Series",
+    subheading: "Game Changer",
   },
   {
     img: "/BannerImg2.png",
-     leftLogo: "/logo1.png",
-     midleimg: "/line.png",
+    leftLogo: "/logo1.png",
+    midleimg: "/line.png",
     rightLogo: "/GeForce_RTX_Studio.png",
+    heading: "Pax East 2025",
+    subheading: "Celebrate Gaming and Gaming Culture with PNY at PAX East 2025",
   },
   {
     img: "/BannerImg3.png",
     leftLogo: "/logo1.png",
-    
+    heading: "PRO Elite High Endurance microSD",
+    subheading: "Better able to withstand the wear-and-tear of frequent writing and rewriting, ensuring that critical video footage or data is always saved and accessible",
   },
   {
     img: "/BannerImg4.png",
     leftLogo: "/Group.png",
     midleimg: "/line.png",
     rightLogo: "/NVIDIA-lockup-RTX-PRO.png",
+    heading: "NVIDIA RTX PRO Built for Professionals",
+    subheading: "Designed for professionals who demand the best, NVIDIA RTX PRO™ solutions deliver unparalleled performance, reliability, and support",
   },
   {
     img: "/BannerImg5.png",
     leftLogo: "/logo1.png",
-   
+    heading: "CS2342 M.2 2230 NVMe PCIe Gen4 x4 SSD",
+    subheading: "Compact size. Huge Performance. A powerful upgrade for desktops, laptops and handheld gaming devices that delivers top-tier PCIe Gen4 performance",
   },
 ];
 
@@ -52,32 +60,23 @@ const Hero = () => {
 
       {/* Overlay Content */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent flex items-end justify-start z-10 px-13 pb-15">
-        <div className="text-white text-left max-w-3xl space-y-4">
+        <div className="text-white text-left max-w-4xl space-y-4">
           {/* Image Row */}
           <div className="flex items-center space-x-6">
             <img
               src={banners[current].leftLogo}
-              alt="Left NVIDIA Logo"
-              className="w-32 md:w-40"
+              className="w-32 md:w-38"
             />
-           <img
-              src={banners[current].midleimg}
-              
-              className="w-1 h-15"
-            />
-            <img
-              src={banners[current].rightLogo}
-              
-              className="w-32 md:w-40"
-            />
+            <img src={banners[current].midleimg} className="w-1 h-15" />
+            <img src={banners[current].rightLogo} className="w-32 md:w-38" />
           </div>
 
           {/* Text Content */}
-          <h1 className="font-['Roboto'] font-semibold text-[16px] md:text-5xl">
-            PNY GEFORCE RTX™ 50 Series
+          <h1 className="font-['Roboto'] font-semibold text-[40px] ">
+            {banners[current].heading}
           </h1>
-          <p className="font-['Roboto'] font-medium text-[17px]">
-            Game Changer
+          <p className="font-['Roboto'] font-medium text-[16px] max-w-2xl">
+            {banners[current].subheading}
           </p>
           <a
             href="#explore"
