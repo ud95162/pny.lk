@@ -1,33 +1,68 @@
 import React, { useEffect, useState } from 'react'
 import { Link as ScrollLink } from 'react-scroll'
 import { MenuIcon, XIcon } from 'lucide-react'
+
 const Header = () => {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isHomePage, setIsHomePage] = useState(false)
+
   useEffect(() => {
+    // Check if current page is home page
+    const checkHomePage = () => {
+      const currentPath = window.location.pathname
+      setIsHomePage(currentPath === '/' || currentPath === '/home')
+    }
+    
+    checkHomePage()
+    
     const handleScroll = () => {
       setScrolled(window.scrollY > 10)
     }
+    
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen)
   }
+
   const closeMobileMenu = () => {
     setMobileMenuOpen(false)
   }
+
+  // Dynamic background logic
+  const getHeaderBackground = () => {
+    if (isHomePage) {
+      return scrolled ? 'bg-black/80 shadow-md backdrop-blur' : 'bg-transparent'
+    } else {
+      // For other pages, always show background
+      return scrolled ? 'bg-black/90 shadow-lg backdrop-blur' : 'bg-black/70 backdrop-blur'
+    }
+  }
+
+  // Dynamic text color logic
+  const getTextColor = () => {
+    if (isHomePage) {
+      return 'text-white'
+    } else {
+      return 'text-white'
+    }
+  }
+
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-black/80 shadow-md backdrop-blur' : 'bg-transparent'}`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${getHeaderBackground()}`}
     >
       <div className="max-w-20xl mx-auto px-6 md:px-[40px] mt-[20px] mb-[10px] flex items-center justify-between">
         {/* Left section: Logo */}
         <a href="/" className="flex items-center space-x-2">
           <img src="/logo1.png" alt="PNY.lk Logo" className="h-8 w-auto" />
         </a>
+        
         {/* Middle section: Navigation - Desktop */}
-        <nav className="hidden md:flex flex-1 justify-center space-x-10 text-white font-medium text-sm">
+        <nav className={`hidden md:flex flex-1 justify-center space-x-10 ${getTextColor()} font-medium text-sm`}>
           <ScrollLink
             to="solutions"
             smooth={true}
@@ -36,7 +71,7 @@ const Header = () => {
           >
             Solutions
           </ScrollLink>
-           <ScrollLink
+          <ScrollLink
             to="shop"
             smooth={true}
             duration={600}
@@ -57,6 +92,7 @@ const Header = () => {
             Contact
           </a>
         </nav>
+        
         {/* Right section: Button - Desktop */}
         <div className="hidden md:block">
           <a
@@ -66,10 +102,11 @@ const Header = () => {
             Become Dealer
           </a>
         </div>
+        
         {/* Mobile menu button */}
         <button
           onClick={toggleMobileMenu}
-          className="md:hidden text-white p-2 hover:bg-white/10 rounded-md transition-colors"
+          className={`md:hidden ${getTextColor()} p-2 hover:bg-white/10 rounded-md transition-colors`}
           aria-label="Toggle mobile menu"
         >
           {mobileMenuOpen ? (
@@ -79,9 +116,16 @@ const Header = () => {
           )}
         </button>
       </div>
+      
       {/* Mobile Navigation Menu */}
       <div
-        className={`md:hidden transition-all duration-300 ease-in-out ${mobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'} ${scrolled ? 'bg-black/90' : 'bg-black/80'} backdrop-blur`}
+        className={`md:hidden transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
+        } ${
+          isHomePage 
+            ? (scrolled ? 'bg-black/90' : 'bg-black/80') 
+            : 'bg-black/90'
+        } backdrop-blur`}
       >
         <nav className="px-6 py-4 space-y-4">
           <ScrollLink
@@ -128,4 +172,5 @@ const Header = () => {
     </header>
   )
 }
+
 export default Header

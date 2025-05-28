@@ -9,14 +9,14 @@ import {
 } from 'lucide-react'
 export function ContactUs() {
   return (
-    <div className="bg-white lg:px-60 p-8 rounded-lg shadow-sm mt-6">
-      <h1 className="text-3xl font-bold text-center text-gray-800 mb-12">
+    <div className="bg-white lg:px-60 p-8 rounded-lg shadow-sm mt-20">
+      <h1 className="font-['Roboto'] text-3xl font-bold text-center text-gray-800 mb-12">
         Contact Us
       </h1>
       <div className="grid md:grid-cols-2 gap-12">
         {/* Left Column - Contact Information */}
         <div>
-          <h2 className="text-xl font-bold text-gray-800 mb-6">
+          <h2 className="font-['Roboto'] text-xl font-bold text-gray-800 mb-6">
             LET'S GET IN TOUCH
           </h2>
           <p className="text-gray-700 mb-8">
@@ -25,7 +25,7 @@ export function ContactUs() {
             order, or want to explore partnership opportunities, feel free to
             reach out. Our team is ready to help.
           </p>
-          <div className="space-y-6">
+          <div className="space-y-1">
             <div className="flex items-start">
               <PhoneIcon className="w-6 h-6 text-blue-600 mt-1 mr-4" />
               <div>
@@ -50,7 +50,7 @@ export function ContactUs() {
               </div>
             </div>
           </div>
-          <div className="mt-8">
+          <div className="mt-9">
             <h3 className="font-bold text-gray-800 mb-4">Connect With Us</h3>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-600 hover:text-blue-600">
@@ -67,12 +67,12 @@ export function ContactUs() {
         </div>
         {/* Right Column - Contact Form */}
         <div>
-          <h2 className="text-xl font-bold text-gray-800 mb-6">
+          <h2 className="font-['Roboto'] text-xl font-bold text-gray-800 mb-6">
             MAKE AN INQUIRY
           </h2>
-          <form className="space-y-6">
+          <form className="space-y-4">
             <div>
-              <label htmlFor="name" className="block text-gray-700 mb-2">
+              <label htmlFor="name" className="block text-gray-700 mb-0">
                 Name
               </label>
               <input
@@ -82,7 +82,7 @@ export function ContactUs() {
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-gray-700 mb-2">
+              <label htmlFor="email" className="block text-gray-700 mb-0">
                 Email
               </label>
               <input
@@ -92,7 +92,7 @@ export function ContactUs() {
               />
             </div>
             <div>
-              <label htmlFor="phone" className="block text-gray-700 mb-2">
+              <label htmlFor="phone" className="block text-gray-700 mb-0">
                 Phone
               </label>
               <input
@@ -102,21 +102,23 @@ export function ContactUs() {
               />
             </div>
             <div>
-              <label htmlFor="message" className="block text-gray-700 mb-2">
+              <label htmlFor="message" className="block text-gray-700 mb-0">
                 Message
               </label>
               <textarea
                 id="message"
-                rows={6}
+                rows={4}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               ></textarea>
             </div>
-            <button
+            <div className="flex justify-end">
+              <button
               type="submit"
               className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-            >
+              >
               Submit Message
-            </button>
+              </button>
+            </div>
           </form>
         </div>
       </div>
