@@ -24,7 +24,17 @@ const ProductDetail = () => {
   const [product, setProduct] = useState<any>(null);
 
   const [images, setImages] = useState<string[]>([]);
-  
+
+  const unescapeHTML = (str: string | undefined) => {
+    if (!str) return "";
+    return str
+      .replace(/\\n/g, "\n")
+      .replace(/\\t/g, "\t")
+      .replace(/\\r/g, "\r")
+      .replace(/\\'/g, "'")
+      .replace(/\\"/g, '"')
+      .replace(/\\\\/g, "\\");
+  };
 
   useEffect(() => {
     if (id) {
@@ -36,18 +46,20 @@ const ProductDetail = () => {
           const productId = parseInt(id);
           console.log("Product ID:", productId);
           console.log("Fetched data:", data);
-          const foundProduct = data.find(
-            (item: any) => item.id === productId);
+          const foundProduct = data.find((item: any) => item.id === productId);
           if (!foundProduct) {
             throw new Error("Product not found");
           }
-          
+          console.log("====================================");
+          console.log("Found product:", foundProduct);
+          console.log("====================================");
+
           // Combine main image with gallery images
           const allImages = [
             foundProduct.imageUrl,
-            ...(foundProduct.galleryUrls || [])
+            ...(foundProduct.galleryUrls || []),
           ].filter(Boolean); // Remove any null/undefined values
-          
+
           setImages(allImages);
           setProduct(foundProduct || null);
           setSelectedImage(0);
@@ -80,13 +92,15 @@ const ProductDetail = () => {
   const handleBackToShop = () => {
     router.push("/products");
   };
-  
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">Loading...</h1>
-          <p className="text-gray-600">Please wait while we fetch the product details.</p>
+          <p className="text-gray-600">
+            Please wait while we fetch the product details.
+          </p>
         </div>
       </div>
     );
@@ -116,6 +130,7 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 mt-20 max-w-7xl mx-auto">
+      
       <main className="pt-24 pb-16">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Images */}
@@ -154,7 +169,12 @@ const ProductDetail = () => {
               <h1 className="text-3xl font-bold text-gray-900 mb-2">
                 {product.name}
               </h1>
-              <p className="text-gray-600">{product.shortDescription}</p>
+              <div
+                className="text-gray-600"
+                dangerouslySetInnerHTML={{
+                  __html: unescapeHTML(product.shortDescription),
+                }}
+              />
             </div>
 
             <div className="p-6 rounded-lg ">
@@ -162,51 +182,8 @@ const ProductDetail = () => {
                 <span className="text-3xl font-bold text-gray-900">
                   Rs. {product.price.toFixed(2)}
                 </span>
-               
-              </div>
-              
-            </div>
-
-            {/* <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h2 className="text-xl font-semibold mb-4">Specifications</h2>
-              <div className="space-y-4">
-                {Object.entries(product.specifications).map(([key, value]) => (
-                  <div key={key} className="grid grid-cols-2 gap-4">
-                    <span className="text-gray-600">{key}</span>
-                    <span className="text-gray-900">{value}</span>
-                  </div>
-                ))}
               </div>
             </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h2 className="text-xl font-semibold mb-4">Key Features</h2>
-              <ul className="space-y-2">
-                {product.features.map((feature: string, index: number) => (
-                  <li
-                    key={index}
-                    className="flex items-center text-gray-600"
-                  >
-                    <CheckIcon className="w-5 h-5 mr-2 text-green-600" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h2 className="text-xl font-semibold mb-4">
-                Printer Compatibility
-              </h2>
-              <div className="space-y-2">
-                {product.compatibility.map((printer: string, index: number) => (
-                  <div key={index} className="flex items-center text-gray-600">
-                    <PrinterIcon className="w-5 h-5 mr-2" />
-                    {printer}
-                  </div>
-                ))}
-              </div>
-            </div> */}
           </div>
         </div>
       </main>
