@@ -3,18 +3,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
-  MinusIcon,
-  PlusIcon,
-  CheckIcon,
-  PrinterIcon,
-  TruckIcon,
-  ShieldCheckIcon,
+  
   ArrowLeftIcon,
-  CalendarIcon,
   TagIcon,
   PackageIcon,
-  StarIcon,
-  AlertCircleIcon,
 } from "lucide-react";
 
 const ProductDetail = () => {
@@ -154,47 +146,49 @@ const ProductDetail = () => {
               <ArrowLeftIcon className="w-4 h-4" />
               Back to Products
             </button>
-
-            
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
-            {/* Images */}
-            <div className="space-y-4">
-                <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-lg w-92 h-92">
-                  {/* large image */}
+          {/* 3 Column Layout: Large Image | Small Images | Product Info */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+             {/* Column 2: Small Thumbnail Images */}
+            <div className="lg:col-span-1 flex flex-col justify-start">
+              <div className="grid grid-cols-1 gap-2 max-h-fit">
+              {images.map((img: string, index: number) => (
+                <button
+                key={index}
+                onClick={() => setSelectedImage(index)}
+                className={`w-26 h-26 aspect-square bg-white rounded-lg p-1 border-2 shadow-sm hover:shadow-md transition-shadow ${
+                  selectedImage === index
+                  ? "border-blue-600"
+                  : "border-gray-200"
+                }`}
+                >
+                <img
+                  src={img}
+                  alt={`${product.name} ${index + 1}`}
+                  className="w-full h-full object-contain"
+                />
+                </button>
+              ))}
+              </div>
+            </div>
+            {/* Column 1: Large Image */}
+            <div className="lg:col-span-1">
+              <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-lg">
                 <img
                   src={images[selectedImage] || product.imageUrl}
                   alt={product.name}
                   className="w-full h-full object-contain p-4"
                 />
-                </div>
-                {/* small other images */}
-              <div className="grid grid-cols-4 gap-4">
-                {images.map((img: string, index: number) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`aspect-square bg-white rounded-lg p-2 border-2 shadow-sm hover:shadow-md transition-shadow ${
-                      selectedImage === index
-                        ? "border-blue-600"
-                        : "border-gray-200"
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`${product.name} ${index + 1}`}
-                      className="w-full h-full object-contain"
-                    />
-                  </button>
-                ))}
               </div>
             </div>
 
-            {/* Product Info */}
-            <div className="space-y-6  ">
+           
+
+            {/* Column 3: Product Info */}
+            <div className="lg:col-span-1 space-y-6">
               <div>
-                <h1 className="text-4xl font-bold text-gray-900 mb-4">
+                <h1 className="text-3xl font-bold text-gray-900 mb-4">
                   {product.name}
                 </h1>
 
@@ -224,19 +218,18 @@ const ProductDetail = () => {
                   }}
                 />
               </div>
-             
 
               {/* Pricing */}
-              <div className=" p-6 rounded-lg ">
+              <div className="p-6 rounded-lg">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     {product.discountPrice > 0 ? (
                       <div className="space-y-2">
-                        <span className="text-3xl font-bold text-red-600">
+                        <span className="text-2xl font-bold text-red-600">
                           Rs. {product.discountPrice.toFixed(2)}
                         </span>
                         <div className="flex items-center gap-2">
-                          <span className="text-xl text-gray-500 line-through">
+                          <span className="text-lg text-gray-500 line-through">
                             Rs. {product.price.toFixed(2)}
                           </span>
                           <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">
@@ -250,7 +243,7 @@ const ProductDetail = () => {
                         </div>
                       </div>
                     ) : (
-                      <span className="text-3xl font-bold text-gray-900">
+                      <span className="text-2xl font-bold text-gray-900">
                         Rs. {product.price.toFixed(2)}
                       </span>
                     )}
