@@ -155,43 +155,21 @@ const ProductDetail = () => {
               Back to Products
             </button>
 
-            {/* Product Status Badges */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              {product.featured && (
-                <span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                  <StarIcon className="w-4 h-4" />
-                  Featured
-                </span>
-              )}
-              {product.inStock ? (
-                <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                  <CheckIcon className="w-4 h-4" />
-                  In Stock
-                </span>
-              ) : (
-                <span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                  <AlertCircleIcon className="w-4 h-4" />
-                  Out of Stock
-                </span>
-              )}
-              {!product.published && (
-                <span className="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium">
-                  Draft
-                </span>
-              )}
-            </div>
+            
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
             {/* Images */}
             <div className="space-y-4">
                 <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-lg w-92 h-92">
+                  {/* large image */}
                 <img
                   src={images[selectedImage] || product.imageUrl}
                   alt={product.name}
                   className="w-full h-full object-contain p-4"
                 />
                 </div>
+                {/* small other images */}
               <div className="grid grid-cols-4 gap-4">
                 {images.map((img: string, index: number) => (
                   <button
@@ -246,24 +224,7 @@ const ProductDetail = () => {
                   }}
                 />
               </div>
-              {/* Categories */}
-              {product.categories && product.categories.length > 0 && (
-                <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                    Categories
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {product.categories.map((category: any, index: number) => (
-                      <span
-                        key={category.id || index}
-                        className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
-                      >
-                        {category.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
+             
 
               {/* Pricing */}
               <div className=" p-6 rounded-lg ">
