@@ -51,7 +51,7 @@ const Header = () => {
             Support
           </a>
           <a
-            href="#contact"
+            href="/contact-us"
             className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
           >
             Contact

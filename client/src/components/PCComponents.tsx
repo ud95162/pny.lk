@@ -79,6 +79,9 @@ const PCComponents = () => {
             </div>
           ))}
         </div>
+        <a href="/shop-all" className="block text-right text-blue-500 text-lg mt-12 underline">
+         See All  {'>'} 
+        </a>
       </div>
     </section>
   );
