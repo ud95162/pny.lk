@@ -82,7 +82,7 @@ const FooterNav = () => {
             <ul className="space-y-4">
               {section.links.map((link, linkIndex) => (
                 <li key={linkIndex}>
-                  {link.href === '/about' || link.href === '/shop-all' ? (
+                  {link.href === '/about' || link.href === '/shop-all' || link.href === '/contact-us' ? (
                     <Link
                       to={link.href}
                       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
