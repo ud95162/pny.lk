@@ -7,6 +7,8 @@ import {
   ArrowLeftIcon,
   TagIcon,
   PackageIcon,
+  ChevronUpIcon,
+  ChevronDownIcon,
 } from "lucide-react";
 
 const ProductDetail = () => {
@@ -20,11 +22,15 @@ const ProductDetail = () => {
   const [product, setProduct] = useState<any>(null);
 
   const [images, setImages] = useState<string[]>([]);
+  const [thumbnailStartIndex, setThumbnailStartIndex] = useState(0);
+
+  const VISIBLE_THUMBNAILS = 4;
 
   const unescapeHTML = (str: string | undefined) => {
     if (!str) return "";
     return str
       .replace(/\\n/g, "\n")
+      .replace(/\\n/g, "<br>")
       .replace(/\\t/g, "\t")
       .replace(/\\r/g, "\r")
       .replace(/\\'/g, "'")
@@ -69,6 +75,7 @@ const ProductDetail = () => {
           setProduct(foundProduct || null);
           setSelectedImage(0);
           setQuantity(1);
+          setThumbnailStartIndex(0);
           setLoading(false);
         } catch (error) {
           setProduct(null);
@@ -96,6 +103,27 @@ const ProductDetail = () => {
 
   const handleBackToShop = () => {
     router.push("/products");
+  };
+
+  const scrollThumbnailsUp = () => {
+    if (thumbnailStartIndex > 0) {
+      setThumbnailStartIndex(thumbnailStartIndex - 1);
+    }
+  };
+
+  const scrollThumbnailsDown = () => {
+    if (thumbnailStartIndex + VISIBLE_THUMBNAILS < images.length) {
+      setThumbnailStartIndex(thumbnailStartIndex + 1);
+    }
+  };
+
+  const handleThumbnailClick = (index: number) => {
+    const actualIndex = thumbnailStartIndex + index;
+    setSelectedImage(actualIndex);
+  };
+
+  const getVisibleThumbnails = () => {
+    return images.slice(thumbnailStartIndex, thumbnailStartIndex + VISIBLE_THUMBNAILS);
   };
 
   if (loading) {
@@ -156,25 +184,51 @@ const ProductDetail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
             {/* Left Column: Images Section - Small Thumbnails + Large Image */}
             <div className="flex gap-0">
-              {/* Small Thumbnail Images */}
-              <div className="flex flex-col gap-2 mr-4">
-                {images.map((img: string, index: number) => (
+              {/* Small Thumbnail Images with Scroll Controls */}
+              <div className="flex flex-col mr-4">
+                {/* Up Arrow - only show if there are images above */}
+                {thumbnailStartIndex > 0 && (
                   <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`w-20 h-20 aspect-square bg-white rounded-lg p-1 border-2 shadow-sm hover:shadow-md transition-shadow ${
-                      selectedImage === index
-                        ? "border-blue-600"
-                        : "border-gray-200"
-                    }`}
+                    onClick={scrollThumbnailsUp}
+                    className="w-20 h-8 flex items-center justify-center   rounded-lg mb-2 hover:bg-gray-50 transition-colors"
                   >
-                    <img
-                      src={img}
-                      alt={`${product.name} ${index + 1}`}
-                      className="w-full h-full object-contain"
-                    />
+                    <ChevronUpIcon className="w-7 h-7 text-gray-600 hover:scale-125" />
                   </button>
-                ))}
+                )}
+
+                {/* Visible Thumbnails */}
+                <div className="flex flex-col gap-2">
+                  {getVisibleThumbnails().map((img: string, index: number) => {
+                    const actualIndex = thumbnailStartIndex + index;
+                    return (
+                      <button
+                        key={actualIndex}
+                        onClick={() => setSelectedImage(actualIndex)}
+                        className={`w-20 h-20 aspect-square bg-white rounded-lg p-1 border-2 shadow-sm hover:shadow-md transition-shadow ${
+                          selectedImage === actualIndex
+                            ? "border-blue-600"
+                            : "border-gray-200"
+                        }`}
+                      >
+                        <img
+                          src={img}
+                          alt={`${product.name} ${actualIndex + 1}`}
+                          className="w-full h-full object-contain"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Down Arrow - only show if there are more images below */}
+                {thumbnailStartIndex + VISIBLE_THUMBNAILS < images.length && (
+                  <button
+                    onClick={scrollThumbnailsDown}
+                    className="w-20 h-8 flex items-center justify-center  rounded-lg mt-2 hover:bg-gray-50 transition-colors"
+                  >
+                    <ChevronDownIcon className="w-7 h-7 text-gray-600 hover:scale-125" />
+                  </button>
+                )}
               </div>
 
               {/* Large Image */}
@@ -196,13 +250,7 @@ const ProductDetail = () => {
                   {product.name}
                 </h1>
 
-                {/* Brand */}
-                <div className="flex items-center gap-2 mb-4">
-                  <TagIcon className="w-5 h-5 text-gray-500" />
-                  <span className="text-lg font-medium text-gray-700">
-                    Brand: {product.brand}
-                  </span>
-                </div>
+                
 
                 {/* SKU */}
                 {product.sku && (
