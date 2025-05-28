@@ -128,67 +128,71 @@ const ProductDetail = () => {
             <ArrowLeftIcon className="w-5 h-5" />
             Back to Shop
           </button>
+         
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 mt-20 max-w-7xl mx-auto">
-      <main className="pt-24 pb-16">
+    <div className="min-h-screen bg-gray-50 mt-22 max-w-7xl mx-auto">
+      <main className="pb-16">
         <div className="container mx-auto px-4">
           {/* Product Header */}
-          <div className="mb-8">
+          <div className="mb-10">
+      
+             <div className="pt-4 border-t border-white/20 ">
             <button
+              
               onClick={handleBackToShop}
-              className="mb-4 text-blue-600 hover:text-blue-800 flex items-center gap-2"
+              className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
             >
-              <ArrowLeftIcon className="w-4 h-4" />
               Back to Products
             </button>
           </div>
+          </div>
 
-          {/* 3 Column Layout: Large Image | Small Images | Product Info */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-             {/* Column 2: Small Thumbnail Images */}
-            <div className="lg:col-span-1 flex flex-col justify-start">
-              <div className="grid grid-cols-1 gap-2 max-h-fit">
-              {images.map((img: string, index: number) => (
-                <button
-                key={index}
-                onClick={() => setSelectedImage(index)}
-                className={`w-26 h-26 aspect-square bg-white rounded-lg p-1 border-2 shadow-sm hover:shadow-md transition-shadow ${
-                  selectedImage === index
-                  ? "border-blue-600"
-                  : "border-gray-200"
-                }`}
-                >
-                <img
-                  src={img}
-                  alt={`${product.name} ${index + 1}`}
-                  className="w-full h-full object-contain"
-                />
-                </button>
-              ))}
+          {/* 2 Column Layout: Images Section (50%) | Product Info (50%) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            {/* Left Column: Images Section - Small Thumbnails + Large Image */}
+            <div className="flex gap-0">
+              {/* Small Thumbnail Images */}
+              <div className="flex flex-col gap-2 mr-4">
+                {images.map((img: string, index: number) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedImage(index)}
+                    className={`w-20 h-20 aspect-square bg-white rounded-lg p-1 border-2 shadow-sm hover:shadow-md transition-shadow ${
+                      selectedImage === index
+                        ? "border-blue-600"
+                        : "border-gray-200"
+                    }`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} ${index + 1}`}
+                      className="w-full h-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
+
+              {/* Large Image */}
+              <div className="flex-1">
+                <div className="w-full h-100 bg-white rounded-lg overflow-hidden shadow-lg">
+                  <img
+                    src={images[selectedImage] || product.imageUrl}
+                    alt={product.name}
+                    className="w-full h-full object-contain p-4"
+                  />
+                </div>
               </div>
             </div>
-            {/* Column 1: Large Image */}
-            <div className="lg:col-span-1">
-              <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-lg">
-                <img
-                  src={images[selectedImage] || product.imageUrl}
-                  alt={product.name}
-                  className="w-full h-full object-contain p-4"
-                />
-              </div>
-            </div>
 
-           
-
-            {/* Column 3: Product Info */}
-            <div className="lg:col-span-1 space-y-6">
+            {/* Right Column: Product Info */}
+            <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-4">
+                <h1 className="text-2xl font-bold text-gray-900 mb-4">
                   {product.name}
                 </h1>
 
@@ -212,7 +216,7 @@ const ProductDetail = () => {
 
                 {/* Short Description */}
                 <div
-                  className="text-gray-600 mb-6"
+                  className="text-gray-600 mb-2"
                   dangerouslySetInnerHTML={{
                     __html: unescapeHTML(product.shortDescription),
                   }}
@@ -220,7 +224,7 @@ const ProductDetail = () => {
               </div>
 
               {/* Pricing */}
-              <div className="p-6 rounded-lg">
+              <div className=" rounded-lg">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     {product.discountPrice > 0 ? (
