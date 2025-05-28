@@ -25,12 +25,12 @@ const FooterNav = () => {
       links: [
         { text: 'Why PNY', href: '/#whypny' },
         { text: 'About PNY', href: '/about' },
-        { text: 'Press Center', href: '#' },
+        { text: 'Shop All', href: '/shop-all' },
         { text: 'Pro in the News', href: '#' },
         { text: 'Virtual Events', href: '#' },
         { text: 'Resource Center', href: '#' },
         { text: 'Where to Buy', href: '#' },
-        { text: 'Contact Us', href: '#' },
+        { text: 'Contact Us', href: '/contact-us' },
       ],
     },
     {
@@ -82,7 +82,7 @@ const FooterNav = () => {
             <ul className="space-y-4">
               {section.links.map((link, linkIndex) => (
                 <li key={linkIndex}>
-                  {link.href === '/about' ? (
+                  {link.href === '/about' || link.href === '/shop-all' ? (
                     <Link
                       to={link.href}
                       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -97,7 +97,7 @@ const FooterNav = () => {
                         setTimeout(() => {
                           const element = document.getElementById('whypny');
                           if (element) {
-                            const headerHeight = 80; // Adjust this value based on your header height
+                            const headerHeight = 150; // Adjust this value based on your header height
                             const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
                             const offsetPosition = elementPosition - headerHeight;
                             
