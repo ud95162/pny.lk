@@ -1,7 +1,7 @@
 import React from 'react'
 const WhyPNY = () => {
   return (
-    <section className="relative w-full min-h-[300px] overflow-hidden">
+    <section id="whypny"  className="relative w-full min-h-[300px] overflow-hidden ">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 h-[500px]">
         <img

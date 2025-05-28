@@ -5,42 +5,44 @@ import {
   LinkedinIcon,
   InstagramIcon,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
 const FooterNav = () => {
   const footerLinks = [
     {
       title: 'Support',
       links: [
-        'Product Support',
-        'Contact Us',
-        'Product Recall',
-        'Commercial RMA',
-        'Retail RMA',
-        'Pro Partner Portal',
+        { text: 'Product Support', href: '#' },
+        { text: 'Contact Us', href: '#' },
+        { text: 'Product Recall', href: '#' },
+        { text: 'Commercial RMA', href: '#' },
+        { text: 'Retail RMA', href: '#' },
+        { text: 'Pro Partner Portal', href: '#' },
       ],
     },
     {
       title: 'Company',
       links: [
-        'Why PNY',
-        'About PNY',
-        'Press Center',
-        'Pro in the News',
-        'Virtual Events',
-        'Resource Center',
-        'Where to Buy',
-        'Contact Us',
+        { text: 'Why PNY', href: '/#whypny' },
+        { text: 'About PNY', href: '/about' },
+        { text: 'Press Center', href: '#' },
+        { text: 'Pro in the News', href: '#' },
+        { text: 'Virtual Events', href: '#' },
+        { text: 'Resource Center', href: '#' },
+        { text: 'Where to Buy', href: '#' },
+        { text: 'Contact Us', href: '#' },
       ],
     },
     {
       title: 'Legal',
       links: [
-        'Legal Overview',
-        'Privacy Policy',
-        'Cookie Policy',
-        'Terms of Use',
-        'Term of Sale',
-        'Disclaimer & 3rd Party Links',
-        'Our Commitment to Accessibility',
+        { text: 'Legal Overview', href: '#' },
+        { text: 'Privacy Policy', href: '#' },
+        { text: 'Cookie Policy', href: '#' },
+        { text: 'Terms of Use', href: '#' },
+        { text: 'Term of Sale', href: '#' },
+        { text: 'Disclaimer & 3rd Party Links', href: '#' },
+        { text: 'Our Commitment to Accessibility', href: '#' },
       ],
     },
   ]
@@ -80,12 +82,44 @@ const FooterNav = () => {
             <ul className="space-y-4">
               {section.links.map((link, linkIndex) => (
                 <li key={linkIndex}>
-                  <a
-                    href="#"
-                    className="text-gray-400 hover:text-white transition-colors duration-200"
-                  >
-                    {link}
-                  </a>
+                  {link.href === '/about' ? (
+                    <Link
+                      to={link.href}
+                      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                      className="text-gray-400 hover:text-white transition-colors duration-200"
+                    >
+                      {link.text}
+                    </Link>
+                  ) : link.href === '/#whypny' ? (
+                    <Link
+                      to="/"
+                      onClick={() => {
+                        setTimeout(() => {
+                          const element = document.getElementById('whypny');
+                          if (element) {
+                            const headerHeight = 80; // Adjust this value based on your header height
+                            const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+                            const offsetPosition = elementPosition - headerHeight;
+                            
+                            window.scrollTo({
+                              top: offsetPosition,
+                              behavior: 'smooth'
+                            });
+                          }
+                        }, 100);
+                      }}
+                      className="text-gray-400 hover:text-white transition-colors duration-200"
+                    >
+                      {link.text}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-gray-400 hover:text-white transition-colors duration-200"
+                    >
+                      {link.text}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
