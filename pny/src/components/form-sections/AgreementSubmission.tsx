@@ -16,12 +16,12 @@ const AgreementSubmission = () => {
             Terms & Conditions Summary
           </h3>
           <p className="text-sm text-gray-600 mb-4">
-            By becoming an authorized Amida.lk dealer, you agree to:
+            By becoming an authorized PNY.lk dealer, you agree to:
           </p>
           <ul className="list-disc pl-5 text-sm text-gray-600 space-y-1">
             <li>Maintain minimum monthly purchase requirements</li>
-            <li>Adhere to Amida.lk`s pricing guidelines</li>
-            <li>Properly represent Amida.lk products</li>
+            <li>Adhere to PNY.lk`s pricing guidelines</li>
+            <li>Properly represent PNY.lk products</li>
             <li>Participate in periodic dealer training sessions</li>
             <li>Provide accurate information in this registration form</li>
           </ul>
@@ -44,7 +44,7 @@ const AgreementSubmission = () => {
                 className="text-sm font-medium text-gray-700"
               >
                 I agree to the Terms & Conditions of becoming an authorized
-                Amida.lk dealer
+                PNY.lk dealer
               </label>
               {errors.agreeTerms && (
                 <p className="mt-1 text-sm text-red-600">
@@ -83,7 +83,7 @@ const AgreementSubmission = () => {
         </div>
         <div className="mt-8 text-center text-sm text-gray-500">
           <p>
-            Thank you for your interest in becoming an Amida.lk authorized
+            Thank you for your interest in becoming an PNY.lk authorized
             dealer. We will review your application and contact you within 3-5
             business days.
           </p>

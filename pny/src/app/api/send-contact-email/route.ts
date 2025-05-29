@@ -26,9 +26,9 @@ export async function POST(request: Request) {
     const { name, email, phone, message } = await request.json();
 
     const mailOptions = {
-      from: `"Amida.lk Contact Form" <${process.env.EMAIL_USER}>`,
+      from: `"PNY.lk Contact Form" <${process.env.EMAIL_USER}>`,
       to: `${process.env.EMAIL_USER}`, // Replace with your email
-      subject: '📞 New Contact Form Submission - Amida.lk',
+      subject: '📞 New Contact Form Submission - PNY.lk',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 300px; margin: auto; padding: 20px; border: 1px solid #e2e2e2; border-radius: 8px;">
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">

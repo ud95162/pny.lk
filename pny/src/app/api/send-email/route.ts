@@ -54,13 +54,13 @@ export async function POST(request: Request) {
     }
     
     const mailOptions = {
-      from: `"Amida.lk Dealer Registration" <${process.env.EMAIL_USER}>`,
+      from: `"PNY.lk Dealer Registration" <${process.env.EMAIL_USER}>`,
       to: `${process.env.EMAIL_USER}`, // Replace with your email
       subject: '👤New Dealer Registration Submission',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; border: 1px solid #e2e2e2; border-radius: 8px;">
           <h2 style="text-align: center; color: #1e40af; margin-bottom: 20px;"> Dealer Registration Submission</h2>
-          <h3 style="text-align: center; color: #1e40af; margin-bottom: 20px;">Amida.lk</h3>
+          <h3 style="text-align: center; color: #1e40af; margin-bottom: 20px;">PNY.lk</h3>
 
           <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #424242">
             ${generateRow('Company Name', form.companyName)}

@@ -55,10 +55,10 @@ const ContactPage = () => {
                 <div className="ml-4">
                   <p className="text-gray-800 font-medium">Email</p>
                   <a
-                    href="mailto:info@amida.lk"
+                    href="mailto:info@PNY.lk"
                     className="text-gray-600 hover:text-blue-600 transition-colors"
                   >
-                    info@amida.lk
+                    info@PNY.lk
                   </a>
                 </div>
               </div>
@@ -83,7 +83,7 @@ const ContactPage = () => {
             </h2>
             <div className="flex space-x-4">
               <a
-                href="https://www.facebook.com/Amidasrilanka"
+                href="https://www.facebook.com/PNYsrilanka"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-blue-600 transition-colors"
@@ -103,7 +103,7 @@ const ContactPage = () => {
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/company/amida-toner-srilanka/posts/?feedView=all"
+                href="https://www.linkedin.com/company/PNY-toner-srilanka/posts/?feedView=all"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-blue-600 transition-colors"
@@ -119,7 +119,7 @@ const ContactPage = () => {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/amida_toner_srilanka/"
+                href="https://www.instagram.com/PNY_toner_srilanka/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-blue-600 transition-colors"

@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     } = await request.json();
 
     const mailOptions = {
-      from: `"Amida.lk Product Inquiry" <${process.env.EMAIL_USER}>`,
+      from: `"PNY.lk Product Inquiry" <${process.env.EMAIL_USER}>`,
       to: `${process.env.EMAIL_USER}`, // Replace with your email
       subject: `🛒 Product Inquiry - ${productName}`,
       html: `

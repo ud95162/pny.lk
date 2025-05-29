@@ -12,7 +12,7 @@ const RegistrationDetails = () => {
           Dealer Registration
         </h1>
         <p className="mt-2 text-gray-600">
-          Join Amida.lk as an authorized dealer
+          Join PNY.lk as an authorized dealer
         </p>
       </div>
       <DealerRegistrationForm />
