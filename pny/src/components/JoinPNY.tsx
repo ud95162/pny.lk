@@ -27,7 +27,10 @@ const JoinPNY = () => {
             <button className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-sm hover:bg-white hover:text-black transition-all duration-200 font-medium text-sm uppercase tracking-wider">
               Request a Quote
             </button>
-            <button className="bg-white text-black px-8 py-3 rounded-sm hover:bg-gray-200 transition-colors duration-200 font-medium text-sm uppercase tracking-wider">
+            <button
+              className="bg-white text-black px-8 py-3 rounded-sm hover:bg-gray-200 transition-colors duration-200 font-medium text-sm uppercase tracking-wider"
+              onClick={() => window.location.href = '/become-dealer'}
+            >
               Become a Dealer
             </button>
           </div>

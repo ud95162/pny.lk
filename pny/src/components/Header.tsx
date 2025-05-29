@@ -80,6 +80,7 @@ const Header = () => {
               smooth={true}
               duration={600}
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
+              title='Solutions'
             >
               Solutions
             </ScrollLink>
@@ -87,6 +88,7 @@ const Header = () => {
             <Link
               href="/#solutions"
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+              title='Solutions'
             >
               Solutions
             </Link>
@@ -95,6 +97,7 @@ const Header = () => {
           <Link
             href="/products"
             className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+            title='All Products'
           >
             Products
           </Link>
@@ -105,6 +108,7 @@ const Header = () => {
               smooth={true}
               duration={600}
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
+              title='Support'
             >
               Support
             </ScrollLink>
@@ -112,6 +116,7 @@ const Header = () => {
             <Link
               href="/#support"
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+              title='Support'
             >
               Support
             </Link>
@@ -120,6 +125,7 @@ const Header = () => {
           <Link
             href="/contact-us"
             className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+            title='Contact With Us'
           >
             Contact
           </Link>
@@ -130,6 +136,7 @@ const Header = () => {
           <Link
             href="/become-dealer"
             className="inline-block z-10 font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
+            title='Register as Dealer '
           >
             Become Dealer
           </Link>

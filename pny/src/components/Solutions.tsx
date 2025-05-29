@@ -30,9 +30,12 @@ const Solutions = () => {
                     PNY Consumer Solutions provides you with quality products
                     that are reliable, affordable & geared toward your needs.
                   </p>
-                  <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                    <button
+                    className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm"
+                    onClick={() => window.location.href = '/about-us'}
+                    >
                     Learn More
-                  </button>
+                    </button>
                 </div>
               </div>
               {/* Background image - hidden on mobile, visible on tablet+ */}
@@ -62,11 +65,15 @@ const Solutions = () => {
                     PNY Professional Solutions provides you with powerful tools
                     to manage heavy workloads.reliable & affordable
                   </p>
-                  <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                    <button
+                    className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm"
+                    onClick={() => window.location.href = '/about-us'}
+                    >
                     Learn More
-                  </button>
+                    </button>
                 </div>
               </div>
+           
               {/* Background image - hidden on mobile, visible on tablet+ */}
               <div
                 className=" absolute inset-0 right-0 z-0 transition-all duration-700 origin-top-right group-hover:scale-125 pointer-events-none rounded-lg sm:opacity-0 md:opacity-100"
@@ -95,7 +102,10 @@ const Solutions = () => {
                   PNY Gaming Solutions provides you the ultimate gaming
                   experience.
                 </p>
-                <button className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm">
+                <button
+                  className="bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-xs sm:text-sm"
+                  onClick={() => window.location.href = '/about-us'}
+                >
                   Learn More
                 </button>
               </div>
@@ -154,7 +164,10 @@ const Solutions = () => {
                   PNY Gaming Solutions provides you the ultimate gaming
                   experience.
                 </p>
-                <button className="bg-black text-white px-4 md:px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-sm">
+                <button
+                  className="bg-black text-white px-4 md:px-6 py-2 rounded-sm w-fit hover:bg-gray-800 transition-colors duration-200 text-sm"
+                  onClick={() => window.location.href = '/about-us'}
+                >
                   Learn More
                 </button>
               </div>

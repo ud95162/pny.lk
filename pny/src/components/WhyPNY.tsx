@@ -26,9 +26,12 @@ const WhyPNY = () => {
             builders, B2B providers, DMRs, e-tailers, resellers and
             distributors.
           </p>
-          <button className="font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-sm transform transition-transform duration-300 ease-in-out hover:scale-105">
+            <button
+            className="font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-sm transform transition-transform duration-300 ease-in-out hover:scale-105"
+            onClick={() => window.location.href = '/about-us'}
+            >
             Learn More
-          </button>
+            </button>
         </div>
       </div>
     </section>

@@ -92,6 +92,7 @@ const Hero = () => {
         <Link
         href="/products"
         className="inline-block bg-white text-black font-semibold px-4 py-2 mt-2 text-sm sm:px-6 sm:py-2 sm:text-base rounded shadow hover:bg-gray-200 transition"
+        title="Explore More Products"
         >
         Explore More
         </Link>

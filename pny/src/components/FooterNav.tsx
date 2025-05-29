@@ -33,9 +33,7 @@ const FooterNav = () => {
         { text: "Shop All", href: "/products" },
         { text: "Pro in the News", href: "#" },
         { text: "Virtual Events", href: "#" },
-        { text: "Resource Center", href: "#" },
         { text: "Where to Buy", href: "#" },
-        { text: "Contact Us", href: "/contact-us" },
       ],
     },
     {
@@ -43,7 +41,6 @@ const FooterNav = () => {
       links: [
         { text: "Legal Overview", href: "#" },
         { text: "Privacy Policy", href: "#" },
-        { text: "Cookie Policy", href: "#" },
         { text: "Terms of Use", href: "#" },
         { text: "Term of Sale", href: "#" },
         { text: "Disclaimer & 3rd Party Links", href: "#" },
