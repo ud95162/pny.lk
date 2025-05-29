@@ -103,7 +103,7 @@ const Header = () => {
             </ScrollLink>
           ) : (
             <Link
-              href="/#shop"
+              href="/products"
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
             >
               Shop

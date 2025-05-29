@@ -29,7 +29,7 @@ const FooterNav = () => {
       title: "Company",
       links: [
         { text: "Why PNY", href: "/#whypny" },
-        { text: "About PNY", href: "/about" },
+        { text: "About PNY", href: "/about-us" },
         { text: "Shop All", href: "/products" },
         { text: "Pro in the News", href: "#" },
         { text: "Virtual Events", href: "#" },
