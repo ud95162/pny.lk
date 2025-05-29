@@ -92,23 +92,12 @@ const Header = () => {
             </Link>
           )}
           
-          {isHomePage ? (
-            <ScrollLink
-              to="shop"
-              smooth={true}
-              duration={600}
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
-            >
-              Shop
-            </ScrollLink>
-          ) : (
-            <Link
-              href="/products"
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
-            >
-              Shop
-            </Link>
-          )}
+          <Link
+            href="/products"
+            className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+          >
+            Products
+          </Link>
           
           {isHomePage ? (
             <ScrollLink
@@ -191,25 +180,13 @@ const Header = () => {
             </Link>
           )}
           
-          {isHomePage ? (
-            <ScrollLink
-              to="shop"
-              smooth={true}
-              duration={600}
-              onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition cursor-pointer py-2"
-            >
-              Shop
-            </ScrollLink>
-          ) : (
-            <Link
-              href="/#shop"
-              onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
-            >
-              Shop
-            </Link>
-          )}
+          <Link
+            href="/products"
+            onClick={closeMobileMenu}
+            className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
+          >
+            Products
+          </Link>
           
           {isHomePage ? (
             <ScrollLink
