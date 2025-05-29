@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import InquiryModal from "@/components/InquiryModal";
 import {
+  
   ArrowLeftIcon,
   TagIcon,
   PackageIcon,
@@ -26,8 +27,8 @@ const ProductDetail = () => {
   const [thumbnailStartIndex, setThumbnailStartIndex] = useState(0);
 
   const VISIBLE_THUMBNAILS = 4;
-
-  const formatPrice = (price: number) => {
+  
+   const formatPrice = (price: number) => {
     return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price";
   };
 
@@ -103,8 +104,9 @@ const ProductDetail = () => {
   // };
 
   const handleInquireNow = () => {
-    setShowInquiryModal(true);
-  };
+  setShowInquiryModal(true);
+};
+
 
   const handleBackToShop = () => {
     router.push("/products");
@@ -128,10 +130,7 @@ const ProductDetail = () => {
   };
 
   const getVisibleThumbnails = () => {
-    return images.slice(
-      thumbnailStartIndex,
-      thumbnailStartIndex + VISIBLE_THUMBNAILS
-    );
+    return images.slice(thumbnailStartIndex, thumbnailStartIndex + VISIBLE_THUMBNAILS);
   };
 
   if (loading) {
@@ -164,6 +163,7 @@ const ProductDetail = () => {
             <ArrowLeftIcon className="w-5 h-5" />
             Back to Shop
           </button>
+         
         </div>
       </div>
     );
@@ -175,14 +175,16 @@ const ProductDetail = () => {
         <div className="container mx-auto px-4">
           {/* Product Header */}
           <div className="mb-10">
-            <div className="pt-4 border-t border-white/20 ">
-              <button
-                onClick={handleBackToShop}
-                className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
-              >
-                Back to Products
-              </button>
-            </div>
+      
+             <div className="pt-4 border-t border-white/20 ">
+            <button
+              
+              onClick={handleBackToShop}
+              className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
+            >
+              Back to Products
+            </button>
+          </div>
           </div>
 
           {/* 2 Column Layout: Images Section (50%) | Product Info (50%) */}
@@ -255,6 +257,8 @@ const ProductDetail = () => {
                   {product.name}
                 </h1>
 
+                
+
                 {/* SKU */}
                 {product.sku && (
                   <div className="flex items-center gap-2 mb-4">
@@ -306,7 +310,7 @@ const ProductDetail = () => {
                 </div>
                 {/* inquire now */}
                 <button
-                  onClick={handleInquireNow}
+                   onClick={handleInquireNow}
                   className="w-full border border-red-500 text-red-500 py-3 px-6 rounded-lg font-semibold hover:bg-red-50 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   Inquire Now
@@ -334,16 +338,17 @@ const ProductDetail = () => {
         </div>
       </main>
       <InquiryModal
-        isOpen={showInquiryModal}
-        onClose={() => setShowInquiryModal(false)}
-        product={{
-          name: product.name,
-          brand: product.brand,
-          category: product.MainCategory,
-          imageUrl: product.imageUrl,
-          supports: product.supports,
-        }}
-      />
+  isOpen={showInquiryModal}
+  onClose={() => setShowInquiryModal(false)}
+  product={{
+    name: product.name,
+    brand: product.brand,
+    category: product.MainCategory,
+    imageUrl: product.imageUrl,
+    supports: product.supports,
+  }}
+/>
+
     </div>
   );
 };
