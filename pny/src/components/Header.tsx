@@ -104,21 +104,21 @@ const Header = () => {
           
           {isHomePage ? (
             <ScrollLink
-              to="support"
+              to="shop"
               smooth={true}
               duration={600}
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
-              title='Support'
+              title='Pc Components Shop'
             >
-              Support
+              Shop
             </ScrollLink>
           ) : (
             <Link
-              href="/#support"
+              href="/#shop"
               className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
-              title='Support'
+              title='Pc Components Shop'
             >
-              Support
+              Shop
             </Link>
           )}
           
