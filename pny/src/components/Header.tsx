@@ -138,12 +138,12 @@ const Header = () => {
         
         {/* Right section: Button - Desktop */}
         <div className="hidden md:block">
-          <a
-            href="#become-dealer"
+          <Link
+            href="/become-dealer"
             className="inline-block z-10 font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
           >
             Become Dealer
-          </a>
+          </Link>
         </div>
         
         {/* Mobile menu button */}
@@ -239,13 +239,13 @@ const Header = () => {
             Contact
           </Link>
           <div className="pt-4 border-t border-white/20">
-            <a
-              href="#become-dealer"
+            <Link
+              href="/become-dealer"
               onClick={closeMobileMenu}
               className="block w-full text-center font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
             >
               Become Dealer
-            </a>
+            </Link>
           </div>
         </nav>
       </div>
