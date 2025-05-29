@@ -25,6 +25,10 @@ const ProductDetail = () => {
   const [thumbnailStartIndex, setThumbnailStartIndex] = useState(0);
 
   const VISIBLE_THUMBNAILS = 4;
+  
+   const formatPrice = (price: number) => {
+    return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price";
+  };
 
   const unescapeHTML = (str: string | undefined) => {
     if (!str) return "";
@@ -296,7 +300,7 @@ const ProductDetail = () => {
                       </div>
                     ) : (
                       <span className="text-2xl font-bold text-gray-900">
-                        Rs. {product.price.toFixed(2)}
+                        {formatPrice(product.price.toFixed(2))}
                       </span>
                     )}
                   </div>
