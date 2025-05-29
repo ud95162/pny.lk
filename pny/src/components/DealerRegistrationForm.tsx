@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState} from "react";
 import { useForm, FormProvider, SubmitHandler } from "react-hook-form";
 import BusinessInformation from "./form-sections/BusinessInformation";
 import ContactPersonDetails from "./form-sections/ContactPersonDetails";
 import OperationalDetails from "./form-sections/OperationalDetails";
 import PreferencesDocuments from "./form-sections/PreferencesDocuments";
 import AgreementSubmission from "./form-sections/AgreementSubmission";
-import FormProgress from "./FormProgress";
-import SuccessMsgModal from "./SuccessMsgModal";
+import FormProgress from "../components/FormProgress";
+import SuccessMsgModal from "../components/SuccessMsgModal";
 import { useRouter } from "next/navigation";
-
-import emailjs from "emailjs-com";
 
 type FormValues = {
   companyName: string;
@@ -137,86 +135,55 @@ const DealerRegistrationForm = () => {
   };
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    const toBase64 = (file: File | null): Promise<string | null> => {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          const result = reader.result as string;
+          const base64 = result.split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = (error) => reject(error);
+      });
+    };
+
     try {
+      const [businessFile, stampFile] = await Promise.all([
+        toBase64(data.businessRegistrationFile),
+        toBase64(data.companyStampFile),
+      ]);
+
       const payload = {
         ...data,
-        storeType: data.storeType.join(", "),
-        preferredCategories: data.preferredCategories.join(", "),
-        agreeTerms: data.agreeTerms ? "Yes" : "No",
-        confirmInformation: data.confirmInformation ? "Yes" : "No",
+        businessRegistrationFileBase64: businessFile,
+        businessRegistrationFileName: data.businessRegistrationFile?.name,
+        businessRegistrationFileType: data.businessRegistrationFile?.type,
+        companyStampFileBase64: stampFile,
+        companyStampFileName: data.companyStampFile?.name,
+        companyStampFileType: data.companyStampFile?.type,
       };
 
-      // 1. Send email to YOU (admin)
-      await emailjs.send(
-        "service_4tt9guk",
-        "template_eqjam1t",
-        {
-          name: data.contactPersonName,
-          email: data.email,
-          companyName: data.companyName,
-          businessRegistrationNumber: data.businessRegistrationNumber,
-          businessType: data.businessType,
-          businessNature: data.businessNature,
-          businessAddress: data.businessAddress,
-          district: data.district,
-          contactNumber: data.contactNumber,
-          whatsappNumber: data.whatsappNumber,
-          contactPersonName: data.contactPersonName,
-          designation: data.designation,
-          mobileNumber: data.mobileNumber,
-          contactPersonEmail: data.contactPersonEmail,
-          yearsInBusiness: data.yearsInBusiness,
-          sellsTonerOrPrinterAccessories: data.sellsTonerOrPrinterAccessories,
-          currentBrands: data.currentBrands,
-          expectedPurchaseVolume: data.expectedPurchaseVolume,
-          storeType: data.storeType.join(", "),
-          preferredCategories: data.preferredCategories.join(", "),
-          agreeTerms: data.agreeTerms ? "Yes" : "No",
-          confirmInformation: data.confirmInformation ? "Yes" : "No",
-        },
-        "h-R3p4f8bk2kCQBAa"
-      );
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-      // 2. Send email to the USER
-      await emailjs.send(
-        "service_4tt9guk",
-        "template_i48u7t3",
-        {
-          name: data.contactPersonName,
-          email: data.email,
-          companyName: data.companyName,
-          businessRegistrationNumber: data.businessRegistrationNumber,
-          businessType: data.businessType,
-          businessNature: data.businessNature,
-          businessAddress: data.businessAddress,
-          district: data.district,
-          contactNumber: data.contactNumber,
-          whatsappNumber: data.whatsappNumber,
-          contactPersonName: data.contactPersonName,
-          designation: data.designation,
-          mobileNumber: data.mobileNumber,
-          contactPersonEmail: data.contactPersonEmail,
-          yearsInBusiness: data.yearsInBusiness,
-          sellsTonerOrPrinterAccessories: data.sellsTonerOrPrinterAccessories,
-          currentBrands: data.currentBrands,
-          expectedPurchaseVolume: data.expectedPurchaseVolume,
-          storeType: data.storeType.join(", "),
-          preferredCategories: data.preferredCategories.join(", "),
-          agreeTerms: data.agreeTerms ? "Yes" : "No",
-          confirmInformation: data.confirmInformation ? "Yes" : "No",
-        },
-        "h-R3p4f8bk2kCQBAa"
-      );
-
-      setIsModalOpen(true);
+      if (response.ok) {
+        setIsModalOpen(true);
+      } else {
+        alert("❌ Failed to send email. Please try again.");
+      }
     } catch (error) {
-      console.error("EmailJS error:", error);
-      alert("Error sending email");
+      console.error("Submission error:", error);
+      alert("❌ Something went wrong. Please check console.");
     }
   };
 
   return (
-    <div className="bg-white shadow-2xl rounded-lg overflow-hidden ">
+    <div className="bg-white shadow-2xl rounded-lg overflow-hidden">
       <FormProgress
         currentStep={currentStep}
         steps={steps}
@@ -273,7 +240,7 @@ const DealerRegistrationForm = () => {
           setIsModalOpen(false);
           setCurrentStep(0);
           methods.reset();
-          router.push("/");
+          router.push("/"); 
         }}
       />
     </div>
