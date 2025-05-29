@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 const banners = [
   {
     img: '/BannerImg1.png',
@@ -88,12 +89,12 @@ const Hero = () => {
         <p className="font-['Roboto'] font-medium text-sm leading-relaxed sm:text-[16px] sm:leading-normal max-w-xs sm:max-w-2xl">
         {banners[current].subheading}
         </p>
-        <a
-        href="#explore"
+        <Link
+        href="/products"
         className="inline-block bg-white text-black font-semibold px-4 py-2 mt-2 text-sm sm:px-6 sm:py-2 sm:text-base rounded shadow hover:bg-gray-200 transition"
         >
         Explore More
-        </a>
+        </Link>
       </div>
       </div>
       {/* Dots Navigation */}
