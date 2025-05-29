@@ -15,7 +15,7 @@ const SuccessMsgModal: React.FC<SuccessMsgModalProps> = ({ isOpen, onClose }) =>
           🎉 Success!
         </h3>
         <p className="text-gray-700 mb-6">
-          Your submission has been successfully received. Check email.
+          Your submission has been successfully received. 
         </p>
         <button
           onClick={onClose}
