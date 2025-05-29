@@ -18,7 +18,7 @@ const FooterNav = () => {
       title: "Support",
       links: [
         { text: "Product Support", href: "#" },
-        { text: "Contact Us", href: "#" },
+        { text: "Contact Us", href: "/contact-us" },
         { text: "Product Recall", href: "#" },
         { text: "Commercial RMA", href: "#" },
         { text: "Retail RMA", href: "#" },
