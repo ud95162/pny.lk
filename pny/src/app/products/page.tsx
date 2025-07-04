@@ -58,9 +58,20 @@ export default function ProductCatalog() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch("/products.json");
+      const response = await fetch(
+        "https://shop.creative.lk/api/products/filter?minPrice=0.00&maxPrice=999000.00&brand=PNY&page=0&size=10"
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
       const data = await response.json();
-      setProducts(data);
+
+      // 👇 Extract products from `data.content`
+      const products = data.content || [];
+
+      setProducts(products);
       setLoading(false);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -101,23 +112,23 @@ export default function ProductCatalog() {
     setFilteredProducts(filtered);
   };
 
-  const getAllCategories = () => {
-    const categories = new Set<string>();
-    products.forEach((product) => {
-      product.categories.forEach((cat) => {
-        categories.add(cat.name);
-      });
-    });
-    return Array.from(categories);
-  };
+  // const getAllCategories = () => {
+  //   const categories = new Set<string>();
+  //   products.forEach((product) => {
+  //     product.categories.forEach((cat) => {
+  //       categories.add(cat.name);
+  //     });
+  //   });
+  //   return Array.from(categories);
+  // };
 
   const formatPrice = (price: number) => {
     return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price";
   };
 
-  const stripHtml = (html: string) => {
-    return html.replace(/<[^>]*>/g, "").slice(0, 100) + "...";
-  };
+  // const stripHtml = (html: string) => {
+  //   return html.replace(/<[^>]*>/g, "").slice(0, 100) + "...";
+  // };
 
   if (loading) {
     return (
@@ -168,13 +179,13 @@ export default function ProductCatalog() {
           </div>
         </div>
       </div>
-      
+
       {/* Filters */}
       {/* <div className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between"> */}
-            {/* Search */}
-            {/* <div className="relative flex-1 max-w-md w-full">
+      {/* Search */}
+      {/* <div className="relative flex-1 max-w-md w-full">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
               <input
                 type="text"
@@ -185,8 +196,8 @@ export default function ProductCatalog() {
               />
             </div> */}
 
-            {/* Category Dropdown */}
-            {/* <div className="w-full md:w-1/3">
+      {/* Category Dropdown */}
+      {/* <div className="w-full md:w-1/3">
               <select
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={selectedCategory}
@@ -206,20 +217,21 @@ export default function ProductCatalog() {
 
       {/* Product Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 ">
           {filteredProducts.map((product) => (
             <div
               key={product.id}
-              className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100"
+              className="bg-white rounded-xl shadow-sm  transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100"
               onClick={navigateTodetails(product.id)}
             >
               {/* Product Image */}
-              <div className="relative h-48 bg-gray-100 overflow-hidden">
+              <div className="relative h-48 bg-gray-100 overflow-hidden group-hover:scale-125 transition-transform duration-700">
                 <Image
                   src={product.imageUrl}
                   alt={product.name}
+                  unoptimized
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-contain "
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = "/api/placeholder/300/200";
@@ -237,7 +249,7 @@ export default function ProductCatalog() {
                   </span> */}
                 </div>
 
-                <h3 className="font-['Roboto'] font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:scale-105 transition-colors">
+                <h3 className="font-['Roboto'] font-semibold text-gray-900 mb-2 line-clamp-2  transition-colors">
                   {product.name}
                 </h3>
 
