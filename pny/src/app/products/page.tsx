@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { Search, ShoppingCart, Eye, Star, Filter, Grid3X3 } from "lucide-react";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface Product {
@@ -20,7 +20,7 @@ interface Product {
     description: string | null;
     startedDate: string | null;
     imageUrl: string | null;
-    products: any;
+    products: Product[];
     brand: boolean;
   }>;
   createdAt: string;
@@ -45,10 +45,6 @@ export default function ProductCatalog() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [sortBy, setSortBy] = useState("name");
-  const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
 
@@ -58,7 +54,7 @@ export default function ProductCatalog() {
 
   useEffect(() => {
     filterAndSortProducts();
-  }, [products, searchTerm, selectedCategory, sortBy]);
+  }, [products, searchTerm]);
 
   // Infinite scroll effect
   useEffect(() => {
@@ -141,40 +137,19 @@ export default function ProductCatalog() {
 
   const filterAndSortProducts = () => {
     // Only filter and sort the currently loaded products (progressive display)
-    let filtered = products.filter((product) => {
+    const filtered: Product[] = products.filter((product) => {
+
       const matchesSearch =
         product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         product.brand.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory =
-        selectedCategory === "all" ||
-        product.categories.some((cat) =>
-          cat.name.toLowerCase().includes(selectedCategory.toLowerCase())
-        );
 
-      return matchesSearch && matchesCategory;
+      return matchesSearch;
     });
 
-    // Sort products
-    filtered.sort((a, b) => {
-      switch (sortBy) {
-        case "price-low":
-          return a.price - b.price;
-        case "price-high":
-          return b.price - a.price;
-        case "name":
-          return a.name.localeCompare(b.name);
-        case "brand":
-          return a.brand.localeCompare(b.brand);
-        default:
-          return 0;
-      }
-    });
+    // Sort products by name
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
 
     setFilteredProducts(filtered);
-  };
-
-  const handleImageError = (productId: number) => {
-    setImageErrors(prev => new Set([...prev, productId]));
   };
 
   const formatPrice = (price: number) => {
@@ -256,12 +231,6 @@ export default function ProductCatalog() {
 
               {/* Product Info */}
               <div className="p-4">
-                <div className="flex items-start justify-between mb-2">
-                  {/* <span className="text-sm font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
-                    {product.brand}
-                  </span> */}
-                </div>
-
                 <h3 className="font-['Roboto'] font-semibold text-gray-900 mb-2 line-clamp-2  transition-colors">
                   {product.name}
                 </h3>
