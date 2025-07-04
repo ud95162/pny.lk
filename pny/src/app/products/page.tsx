@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { Search, ShoppingCart, Eye, Star, Filter, Grid3X3 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -43,23 +43,52 @@ export default function ProductCatalog() {
   const [products, setProducts] = useState<Product[]>([]);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [sortBy, setSortBy] = useState("name");
+  const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
 
   useEffect(() => {
-    fetchProducts();
+    fetchProducts(0, true);
   }, []);
 
   useEffect(() => {
     filterAndSortProducts();
   }, [products, searchTerm, selectedCategory, sortBy]);
 
-  const fetchProducts = async () => {
+  // Infinite scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        window.innerHeight + document.documentElement.scrollTop
+        >= document.documentElement.offsetHeight - 5000 && 
+        !loadingMore &&
+        hasMore
+      ) {
+        loadMoreProducts();
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [loadingMore, hasMore, currentPage]);
+
+  const fetchProducts = async (page: number, reset: boolean = false) => {
     try {
+      if (reset) {
+        setLoading(true);
+      } else {
+        setLoadingMore(true);
+      }
+
+      const startTime = Date.now();
+
       const response = await fetch(
-        "https://shop.creative.lk/api/products/filter?minPrice=0.00&maxPrice=999000.00&brand=PNY&page=0&size=10"
+        `https://shop.creative.lk/api/products/filter?minPrice=0.00&maxPrice=999000.00&brand=PNY&page=${page}&size=10`
       );
 
       if (!response.ok) {
@@ -67,19 +96,51 @@ export default function ProductCatalog() {
       }
 
       const data = await response.json();
+      const newProducts = data.content || [];
 
-      // 👇 Extract products from `data.content`
-      const products = data.content || [];
+      // Ensure loading spinner shows for at least 1 second
+      const elapsedTime = Date.now() - startTime;
+      const remainingTime = Math.max(0, 1000 - elapsedTime);
 
-      setProducts(products);
+      await new Promise(resolve => setTimeout(resolve, remainingTime));
+
+      if (reset) {
+        setProducts(newProducts);
+        setCurrentPage(0);
+      } else {
+        // Add new products to existing array (progressive loading)
+        // Filter out duplicates based on product ID
+        setProducts(prevProducts => {
+          const existingIds = new Set(prevProducts.map(p => p.id));
+          const uniqueNewProducts = newProducts.filter(p => !existingIds.has(p.id));
+          return [...prevProducts, ...uniqueNewProducts];
+        });
+      }
+
+      // Check if there are more products to load
+      // If we got fewer products than requested or no unique new products, we've reached the end
+      const uniqueNewProducts = reset ? newProducts : newProducts.filter(p => !products.some(existing => existing.id === p.id));
+      setHasMore(newProducts.length === 10 && uniqueNewProducts.length > 0);
+      
       setLoading(false);
+      setLoadingMore(false);
     } catch (error) {
       console.error("Error fetching products:", error);
       setLoading(false);
+      setLoadingMore(false);
     }
   };
 
+  const loadMoreProducts = useCallback(() => {
+    if (!loadingMore && hasMore) {
+      const nextPage = currentPage + 1;
+      setCurrentPage(nextPage);
+      fetchProducts(nextPage, false);
+    }
+  }, [currentPage, loadingMore, hasMore]);
+
   const filterAndSortProducts = () => {
+    // Only filter and sort the currently loaded products (progressive display)
     let filtered = products.filter((product) => {
       const matchesSearch =
         product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -112,23 +173,13 @@ export default function ProductCatalog() {
     setFilteredProducts(filtered);
   };
 
-  // const getAllCategories = () => {
-  //   const categories = new Set<string>();
-  //   products.forEach((product) => {
-  //     product.categories.forEach((cat) => {
-  //       categories.add(cat.name);
-  //     });
-  //   });
-  //   return Array.from(categories);
-  // };
+  const handleImageError = (productId: number) => {
+    setImageErrors(prev => new Set([...prev, productId]));
+  };
 
   const formatPrice = (price: number) => {
     return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price";
   };
-
-  // const stripHtml = (html: string) => {
-  //   return html.replace(/<[^>]*>/g, "").slice(0, 100) + "...";
-  // };
 
   if (loading) {
     return (
@@ -144,23 +195,6 @@ export default function ProductCatalog() {
 
   return (
     <div className="min-h-screen bg-gray-50 mt-20">
-      {/* Header
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">PNY Product Catalog</h1>
-              <p className="text-gray-600 mt-1">Professional storage solutions</p>
-            </div>
-            <div className="flex items-center space-x-4">
-              <div className="bg-blue-100 px-3 py-1 rounded-full">
-                <span className="text-blue-800 font-medium">{filteredProducts.length} Products</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header> */}
-
       {/* Filters */}
       <div className="bg-white ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -180,65 +214,44 @@ export default function ProductCatalog() {
         </div>
       </div>
 
-      {/* Filters */}
-      {/* <div className="bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between"> */}
-      {/* Search */}
-      {/* <div className="relative flex-1 max-w-md w-full">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
-              <input
-                type="text"
-                placeholder="Search products..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div> */}
-
-      {/* Category Dropdown */}
-      {/* <div className="w-full md:w-1/3">
-              <select
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-              >
-                <option value="all">All Categories</option>
-                {getAllCategories().map((catName) => (
-                  <option key={catName} value={catName}>
-                    {catName}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-      </div> */}
-
       {/* Product Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 ">
-          {filteredProducts.map((product) => (
+          {filteredProducts.map((product, index) => (
             <div
-              key={product.id}
+              key={`${product.id}-${index}`}
               className="bg-white rounded-xl shadow-sm  transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100"
               onClick={navigateTodetails(product.id)}
             >
               {/* Product Image */}
               <div className="relative h-48 bg-gray-100 overflow-hidden group-hover:scale-125 transition-transform duration-700">
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  unoptimized
-                  fill
-                  className="object-contain "
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = "/api/placeholder/300/200";
-                  }}
-                />
-
-                {/* Badges */}
+                {product.imageUrl ? (
+                  <Image
+                    src={product.imageUrl}
+                    alt={product.name}
+                    unoptimized
+                    fill
+                    className="object-contain"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                      const parent = target.parentElement;
+                      if (parent && !parent.querySelector('.fallback-placeholder')) {
+                        const fallback = document.createElement('div');
+                        fallback.className = 'fallback-placeholder absolute inset-0 flex items-center justify-center bg-gray-100';
+                        fallback.innerHTML = '<div class="text-gray-400 text-center"><div class="text-2xl mb-2">📦</div><div class="text-sm">No Image</div></div>';
+                        parent.appendChild(fallback);
+                      }
+                    }}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                    <div className="text-gray-400 text-center">
+                      <div className="text-2xl mb-2">📦</div>
+                      <div className="text-sm">No Image</div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Product Info */}
@@ -252,10 +265,6 @@ export default function ProductCatalog() {
                 <h3 className="font-['Roboto'] font-semibold text-gray-900 mb-2 line-clamp-2  transition-colors">
                   {product.name}
                 </h3>
-
-                {/* <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-                  {stripHtml(product.description)}
-                </p> */}
 
                 {/* Categories */}
                 <div className="flex font-['Roboto'] flex-wrap gap-1 mb-3">
@@ -291,6 +300,21 @@ export default function ProductCatalog() {
             </div>
           ))}
         </div>
+
+        {/* Loading More Indicator */}
+        {loadingMore && (
+          <div className="flex flex-col items-center justify-center py-8">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600 mb-3"></div>
+            <p className="text-gray-600 text-sm">Loading more products...</p>
+          </div>
+        )}
+
+        {/* No More Products Indicator */}
+        {!hasMore && products.length > 0 && (
+          <div className="text-center py-8">
+            <p className="text-gray-600">You&apos;ve reached the end of the catalog</p>
+          </div>
+        )}
 
         {/* No Products Found */}
         {filteredProducts.length === 0 && (
