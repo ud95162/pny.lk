@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import InquiryModal from "@/components/InquiryModal";
 import {
-  
   ArrowLeftIcon,
   TagIcon,
   PackageIcon,
@@ -12,23 +11,57 @@ import {
   ChevronDownIcon,
 } from "lucide-react";
 
+interface Product {
+  id: number;
+  name: string;
+  description: string;
+  shortDescription: string;
+  price: number;
+  stockQuantity: number;
+  brand: string;
+  sku: string | null;
+  categories: Array<{
+    id: number;
+    name: string;
+    description: string | null;
+    startedDate: string | null;
+    imageUrl: string | null;
+    products: Product[];
+    brand: boolean;
+  }>;
+  createdAt: string;
+  updatedAt: string | null;
+  imageUrl: string;
+  galleryUrls: string[];
+  discountPrice: number;
+  allowCustomerReview: boolean;
+  backOrdersAllowed: boolean;
+  featured: boolean;
+  inStock: boolean;
+  soldIndividually: boolean;
+  published: boolean;
+  taxStatus: boolean;
+  visibilityInCatalog: boolean;
+}
+
 const ProductDetail = () => {
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const params = useParams();
   const id = params?.id?.toString();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [product, setProduct] = useState<any>(null);
+  const [product, setProduct] = useState<Product | null>(null);
 
   const [images, setImages] = useState<string[]>([]);
   const [thumbnailStartIndex, setThumbnailStartIndex] = useState(0);
 
   const VISIBLE_THUMBNAILS = 4;
-  
-   const formatPrice = (price: number) => {
+
+  const formatPrice = (price: number) => {
     return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price";
   };
 
@@ -56,17 +89,23 @@ const ProductDetail = () => {
   useEffect(() => {
     if (id) {
       setLoading(true);
+      setError(null);
+      
       const fetchProduct = async () => {
         try {
-          const res = await fetch("/products.json");
-          const data = await res.json();
           const productId = parseInt(id);
-          console.log("Product ID:", productId);
-          console.log("Fetched data:", data);
-          const foundProduct = data.find((item: any) => item.id === productId);
-          if (!foundProduct) {
-            throw new Error("Product not found");
+          console.log("Fetching product ID:", productId);
+          
+          const response = await fetch(`https://shop.creative.lk/api/products/${productId}`);
+          
+          if (!response.ok) {
+            if (response.status === 404) {
+              throw new Error("Product not found");
+            }
+            throw new Error(`HTTP error! status: ${response.status}`);
           }
+          
+          const foundProduct: Product = await response.json();
           console.log("====================================");
           console.log("Found product:", foundProduct);
           console.log("====================================");
@@ -78,35 +117,26 @@ const ProductDetail = () => {
           ].filter(Boolean); // Remove any null/undefined values
 
           setImages(allImages);
-          setProduct(foundProduct || null);
+          setProduct(foundProduct);
           setSelectedImage(0);
           setQuantity(1);
           setThumbnailStartIndex(0);
           setLoading(false);
         } catch (error) {
+          console.error("Error fetching product:", error);
+          setError(error instanceof Error ? error.message : "Failed to fetch product");
           setProduct(null);
+          setLoading(false);
         }
       };
+      
       fetchProduct();
     }
   }, [id]);
 
-  // const incrementQuantity = () => {
-  //   if (product && quantity < product.stockQuantity) {
-  //     setQuantity(quantity + 1);
-  //   }
-  // };
-
-  // const decrementQuantity = () => {
-  //   if (quantity > 1) {
-  //     setQuantity(quantity - 1);
-  //   }
-  // };
-
   const handleInquireNow = () => {
-  setShowInquiryModal(true);
-};
-
+    setShowInquiryModal(true);
+  };
 
   const handleBackToShop = () => {
     router.push("/products");
@@ -137,24 +167,26 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Loading...</h1>
-          <p className="text-gray-600">
-            Please wait while we fetch the product details.
-          </p>
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600 text-lg">Loading product details...</p>
+          <p className="text-gray-500 text-sm mt-2">Please wait while we fetch the product information</p>
         </div>
       </div>
     );
   }
 
-  if (!product) {
+  if (error || !product) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">
-            Product Not Found
+            {error === "Product not found" ? "Product Not Found" : "Error Loading Product"}
           </h1>
           <p className="text-gray-600 mb-6">
-            The product you're looking for doesn't exist.
+            {error === "Product not found" 
+              ? "The product you're looking for doesn't exist or may have been removed."
+              : "We encountered an error while loading the product details. Please try again later."
+            }
           </p>
           <button
             onClick={handleBackToShop}
@@ -163,7 +195,6 @@ const ProductDetail = () => {
             <ArrowLeftIcon className="w-5 h-5" />
             Back to Shop
           </button>
-         
         </div>
       </div>
     );
@@ -175,16 +206,14 @@ const ProductDetail = () => {
         <div className="container mx-auto px-4">
           {/* Product Header */}
           <div className="mb-10">
-      
-             <div className="pt-4 border-t border-white/20 ">
-            <button
-              
-              onClick={handleBackToShop}
-              className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
-            >
-              Back to Products
-            </button>
-          </div>
+            <div className="pt-4 border-t border-white/20 ">
+              <button
+                onClick={handleBackToShop}
+                className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
+              >
+                Back to Products
+              </button>
+            </div>
           </div>
 
           {/* 2 Column Layout: Images Section (50%) | Product Info (50%) */}
@@ -257,7 +286,15 @@ const ProductDetail = () => {
                   {product.name}
                 </h1>
 
-                
+                {/* Brand */}
+                {product.brand && (
+                  <div className="flex items-center gap-2 mb-4">
+                    <TagIcon className="w-5 h-5 text-gray-500" />
+                    <span className="text-sm text-gray-600">
+                      Brand: {product.brand}
+                    </span>
+                  </div>
+                )}
 
                 {/* SKU */}
                 {product.sku && (
@@ -269,6 +306,20 @@ const ProductDetail = () => {
                   </div>
                 )}
 
+                {/* Categories */}
+                {product.categories && product.categories.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {product.categories.map((category) => (
+                      <span
+                        key={category.id}
+                        className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full"
+                      >
+                        {category.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {/* Short Description */}
                 <div
                   className="text-gray-600 mb-2"
@@ -276,6 +327,19 @@ const ProductDetail = () => {
                     __html: unescapeHTML(product.shortDescription),
                   }}
                 />
+
+                {/* Stock Status */}
+                <div className="mb-4">
+                  {product.inStock ? (
+                    <span className="text-green-700 bg-green-100 px-3 py-1 rounded-full font-medium text-sm">
+                      In Stock
+                    </span>
+                  ) : (
+                    <span className="text-red-700 bg-red-100 px-3 py-1 rounded-full font-medium text-sm">
+                      Out of Stock
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Pricing */}
@@ -285,11 +349,11 @@ const ProductDetail = () => {
                     {product.discountPrice > 0 ? (
                       <div className="space-y-2">
                         <span className="text-2xl font-bold text-red-600">
-                          Rs. {product.discountPrice.toFixed(2)}
+                          Rs. {product.discountPrice.toLocaleString()}
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="text-lg text-gray-500 line-through">
-                            Rs. {product.price.toFixed(2)}
+                            Rs. {product.price.toLocaleString()}
                           </span>
                           <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">
                             {Math.round(
@@ -303,14 +367,14 @@ const ProductDetail = () => {
                       </div>
                     ) : (
                       <span className="text-2xl font-bold text-gray-900">
-                        {formatPrice(product.price.toFixed(2))}
+                        {formatPrice(product.price)}
                       </span>
                     )}
                   </div>
                 </div>
                 {/* inquire now */}
                 <button
-                   onClick={handleInquireNow}
+                  onClick={handleInquireNow}
                   className="w-full border border-red-500 text-red-500 py-3 px-6 rounded-lg font-semibold hover:bg-red-50 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   Inquire Now
@@ -337,18 +401,18 @@ const ProductDetail = () => {
           )}
         </div>
       </main>
+      
       <InquiryModal
-  isOpen={showInquiryModal}
-  onClose={() => setShowInquiryModal(false)}
-  product={{
-    name: product.name,
-    brand: product.brand,
-    category: product.MainCategory,
-    imageUrl: product.imageUrl,
-    supports: product.supports,
-  }}
-/>
-
+        isOpen={showInquiryModal}
+        onClose={() => setShowInquiryModal(false)}
+        product={{
+          name: product.name,
+          brand: product.brand,
+          category: product.categories?.[0]?.name || "",
+          imageUrl: product.imageUrl,
+          supports: "", // Add this field to your Product interface if needed
+        }}
+      />
     </div>
   );
 };

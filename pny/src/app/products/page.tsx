@@ -265,12 +265,24 @@ export default function ProductCatalog() {
           </div>
         </div>
       </div>
+       {/* Section Header */}
+      <div className="text-start mb-16 px-6 p-8 md:px-10 lg:px-20">
+        <h2 className="text-4xl md:text-5xl font-bold text-black text-center md:text-left">
+          AUDIO SERIES
+        </h2>
+        <p className="text-lg  text-gray-600 mt-6 text-justify md:text-left">
+          Immerse yourself in crystal-clear sound with Havit&apos;s Audio
+          Series. From powerful Bluetooth speakers to high-fidelity headphones
+          and true wireless earbuds, experience seamless audio whether
+          you&apos;re at home, outdoors, or on the go.
+        </p>
+      </div>
 
       {/* Product Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {filteredProducts.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 gap-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-8 lg:gap-16 gap-y-12">
               {filteredProducts.map((product, index) => (
                 <div
                   key={`${product.id}-${index}`}
@@ -354,6 +366,8 @@ export default function ProductCatalog() {
                         )}
                       </div>
                     </div>
+                    
+                    
                   </div>
                 </div>
               ))}
