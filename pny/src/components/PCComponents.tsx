@@ -68,7 +68,7 @@ const PCComponents = () => {
                 <p className="font-['Roboto'] text-[14px]  text-gray-600 mb-6">
                   {product.description}
                 </p>
-                <Link href={'/shopNow'}>
+                <Link href={'/products'}>
                 <button
                   className="bg-black text-white text-sm px-5 py-2 rounded  transition z-10 cursor-pointer duration-300 hover:scale-110"
                  

@@ -218,7 +218,7 @@ const InquiryModal: React.FC<InquiryModalProps> = ({
                   htmlFor="message"
                   className="block text-sm font-medium text-gray-700"
                 >
-                  Message<span className="text-red-500">*</span>
+                  Message
                 </label>
                 <textarea
                   name="message"
