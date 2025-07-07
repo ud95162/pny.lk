@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const mailOptions = {
       from: `"PNY.lk Product Inquiry" <${process.env.EMAIL_USER}>`,
       to: `${process.env.EMAIL_USER}`, // Replace with your email
-      subject: `🛒 Product Inquiry - ${productName}`,
+      subject: ` Inquiry - ${productName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; border: 1px solid #e2e2e2; border-radius: 8px;">
           <h2 style="color: #1e40af;">New Product Inquiry</h2>

@@ -1,53 +1,57 @@
-import React from 'react'
+"use client";
 
-import { CheckIcon, AwardIcon, UsersIcon, GlobeIcon } from 'lucide-react'
-// import Breadcrumb from '../components/BreadCrumb'
+import React, { useState } from "react";
+import InquiryModal from "@/components/InquiryModal";
+import { CheckIcon, AwardIcon, UsersIcon, GlobeIcon } from "lucide-react";
+
 const About = () => {
+  const [showQuoteModal, setShowQuoteModal] = useState(false);
+
   const milestones = [
     {
-      year: '1985',
-      title: 'Company Founded',
-      description: 'PNY Technologies was established in New Jersey, USA',
+      year: "1985",
+      title: "Company Founded",
+      description: "Havit Technologies was established in New Jersey, USA",
     },
     {
-      year: '1996',
-      title: 'Global Expansion',
-      description: 'Expanded operations to international markets',
+      year: "1996",
+      title: "Global Expansion",
+      description: "Expanded operations to international markets",
     },
     {
-      year: '2004',
-      title: 'NVIDIA Partnership',
-      description: 'Became an authorized NVIDIA partner',
+      year: "2004",
+      title: "NVIDIA Partnership",
+      description: "Became an authorized NVIDIA partner",
     },
     {
-      year: '2023',
-      title: 'Innovation Leader',
+      year: "2023",
+      title: "Innovation Leader",
       description:
-        'Leading provider of PC components and professional solutions',
+        "Leading provider of PC components and professional solutions",
     },
-  ]
+  ];
   const stats = [
     {
-      value: '35+',
-      label: 'Years of Excellence',
+      value: "35+",
+      label: "Years of Excellence",
       icon: AwardIcon,
     },
     {
-      value: '50+',
-      label: 'Countries Served',
+      value: "50+",
+      label: "Countries Served",
       icon: GlobeIcon,
     },
     {
-      value: '1000+',
-      label: 'Team Members',
+      value: "1000+",
+      label: "Team Members",
       icon: UsersIcon,
     },
     {
-      value: '10M+',
-      label: 'Products Sold',
+      value: "10M+",
+      label: "Products Sold",
       icon: CheckIcon,
     },
-  ]
+  ];
   return (
     <div className="min-h-screen bg-gray-50">
       {/* <Breadcrumb /> */}
@@ -57,10 +61,10 @@ const About = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl font-bold text-gray-800 mb-6">
-                About PNY Technologies
+                About Havit Technologies
               </h1>
               <p className="text-lg text-gray-600 leading-relaxed">
-                For over 35 years, PNY has been rigorously dedicated to
+                For over 35 years, Havit has been rigorously dedicated to
                 developing innovative memory, graphics cards, and professional
                 solutions. We remain committed to manufacturing high-quality
                 products while maintaining competitive prices.
@@ -125,14 +129,29 @@ const About = () => {
                 professionals worldwide, while maintaining our commitment to
                 excellence, reliability, and customer satisfaction.
               </p>
-              <button className="bg-blue-600 text-white px-8 py-3 rounded-sm hover:bg-blue-700 transition-colors">
+              <button
+                className="bg-blue-600 text-white px-8 py-3 rounded-sm hover:bg-blue-700 transition-colors"
+                onClick={() => setShowQuoteModal(true)}
+              >
                 Join Our Team
               </button>
             </div>
           </div>
         </section>
       </main>
+      <InquiryModal
+        isOpen={showQuoteModal}
+        onClose={() => setShowQuoteModal(false)}
+        title="Join Our Team"
+        product={{
+          name: "Join Our Team",
+          brand: "HAVIT",
+          category: "",
+          imageUrl: "", // optional
+          supports: "", // optional
+        }}
+      />
     </div>
-  )
-}
-export default About
+  );
+};
+export default About;

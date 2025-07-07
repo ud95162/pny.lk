@@ -17,12 +17,14 @@ interface InquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   product: InquiryProduct;
+  title?: string;
 }
 
 const InquiryModal: React.FC<InquiryModalProps> = ({
   isOpen,
   onClose,
   product,
+  title,
 }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -104,7 +106,7 @@ const InquiryModal: React.FC<InquiryModalProps> = ({
         <div className="relative bg-white w-full max-w-xl max-h-[95vh] rounded-lg shadow-lg overflow-hidden flex flex-col">
           {/* Header */}
           <div className="p-4 ml-5 border-b border-gray-200 flex justify-between items-center">
-            <h2 className="text-lg font-bold">Product Inquiry</h2>
+            <h2 className="text-lg font-bold">{title || "Product Inquiry"}</h2>
             <button
               onClick={onClose}
               className="p-2 rounded-full hover:bg-gray-100"
