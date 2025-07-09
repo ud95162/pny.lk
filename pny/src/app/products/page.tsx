@@ -1,5 +1,4 @@
 "use client"
-
 import { useState, useEffect, useCallback, useRef } from "react"
 import Image from "next/image"
 import { Search } from "lucide-react"
@@ -54,91 +53,27 @@ export default function ProductCatalog() {
   const isLoadingRef = useRef(false)
   const observerRef = useRef<IntersectionObserver | null>(null)
 
-  // Initial load
-  useEffect(() => {
-    loadInitialProducts()
-  }, [])
+  // Filter products function with useCallback to prevent dependency issues
+  const filterProducts = useCallback(() => {
+    if (!searchTerm.trim()) {
+      setFilteredProducts(products)
+      return
+    }
 
-  // Filter products when search term changes
-  useEffect(() => {
-    filterProducts()
+    const filtered = products.filter((product) => {
+      const matchesSearch =
+        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.categories.some((cat) => cat.name.toLowerCase().includes(searchTerm.toLowerCase()))
+
+      return matchesSearch
+    })
+
+    filtered.sort((a, b) => a.name.localeCompare(b.name))
+    setFilteredProducts(filtered)
   }, [products, searchTerm])
 
-  // Intersection Observer for more precise loading trigger
-  useEffect(() => {
-    if (!loadMoreTriggerRef.current || !hasMore) return
-
-    // Disconnect previous observer
-    if (observerRef.current) {
-      observerRef.current.disconnect()
-    }
-
-    // Create new intersection observer
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries
-
-        // Only load more when the trigger element is visible and we're not already loading
-        if (entry.isIntersecting && !isLoadingRef.current && !loadingMore && hasMore) {
-          console.log("Trigger element visible - loading more products")
-          loadMoreProducts()
-        }
-      },
-      {
-        // Trigger when 50% of the trigger element is visible
-        threshold: 0.5,
-        // Add some margin to trigger slightly before the element is fully visible
-        rootMargin: "100px",
-      },
-    )
-
-    observerRef.current.observe(loadMoreTriggerRef.current)
-
-    // Cleanup
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect()
-      }
-    }
-  }, [hasMore, loadingMore, filteredProducts.length])
-
-  const loadInitialProducts = async () => {
-    try {
-      setLoading(true)
-      isLoadingRef.current = true
-
-      console.log("Loading initial products (page 0)")
-
-      const response = await fetch(
-        `https://shop.creative.lk/api/products/filter?minPrice=0.00&maxPrice=999000.00&brand=PNY&page=0&size=10`,
-      )
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      const data = await response.json()
-      const newProducts = data.content || []
-
-      console.log(`✅ Loaded page 0: ${newProducts.length} products`)
-
-      setProducts(newProducts)
-      setCurrentPage(0)
-      setTotalPages(data.totalPages || 0)
-
-      // Check if there are more pages available
-      const hasMorePages = data.totalPages ? 1 < data.totalPages : newProducts.length === 10
-      setHasMore(hasMorePages)
-
-      console.log(`📊 Total pages available: ${data.totalPages}, Has more: ${hasMorePages}`)
-    } catch (error) {
-      console.error("❌ Error loading initial products:", error)
-    } finally {
-      setLoading(false)
-      isLoadingRef.current = false
-    }
-  }
-
+  // Load more products function with useCallback
   const loadMoreProducts = useCallback(async () => {
     // Prevent multiple simultaneous requests
     if (isLoadingRef.current || loadingMore || !hasMore) {
@@ -172,9 +107,8 @@ export default function ProductCatalog() {
         // Add new products to existing ones
         setProducts((prevProducts) => {
           const existingIds = new Set(prevProducts.map((p) => p.id))
-          const uniqueNewProducts = newProducts.filter((p) => !existingIds.has(p.id))
+          const uniqueNewProducts = newProducts.filter((p: { id: number }) => !existingIds.has(p.id))
           const updatedProducts = [...prevProducts, ...uniqueNewProducts]
-
           console.log(`📈 Total products now: ${updatedProducts.length}`)
           return updatedProducts
         })
@@ -184,7 +118,6 @@ export default function ProductCatalog() {
         // Check if there are more pages
         const hasMorePages = data.totalPages ? nextPage + 1 < data.totalPages : newProducts.length === 10
         setHasMore(hasMorePages)
-
         console.log(`📊 Next page would be: ${nextPage + 1}, Has more: ${hasMorePages}`)
       } else {
         // No more products available
@@ -199,23 +132,87 @@ export default function ProductCatalog() {
     }
   }, [currentPage, loadingMore, hasMore])
 
-  const filterProducts = () => {
-    if (!searchTerm.trim()) {
-      setFilteredProducts(products)
-      return
+  // Initial load
+  useEffect(() => {
+    loadInitialProducts()
+  }, [])
+
+  // Filter products when search term changes - now includes filterProducts dependency
+  useEffect(() => {
+    filterProducts()
+  }, [filterProducts])
+
+  // Intersection Observer for more precise loading trigger - now includes loadMoreProducts dependency
+  useEffect(() => {
+    if (!loadMoreTriggerRef.current || !hasMore) return
+
+    // Disconnect previous observer
+    if (observerRef.current) {
+      observerRef.current.disconnect()
     }
 
-    const filtered = products.filter((product) => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.categories.some((cat) => cat.name.toLowerCase().includes(searchTerm.toLowerCase()))
+    // Create new intersection observer
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries
+        // Only load more when the trigger element is visible and we're not already loading
+        if (entry.isIntersecting && !isLoadingRef.current && !loadingMore && hasMore) {
+          console.log("Trigger element visible - loading more products")
+          loadMoreProducts()
+        }
+      },
+      {
+        // Trigger when 50% of the trigger element is visible
+        threshold: 0.5,
+        // Add some margin to trigger slightly before the element is fully visible
+        rootMargin: "100px",
+      },
+    )
 
-      return matchesSearch
-    })
+    observerRef.current.observe(loadMoreTriggerRef.current)
 
-    filtered.sort((a, b) => a.name.localeCompare(b.name))
-    setFilteredProducts(filtered)
+    // Cleanup
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect()
+      }
+    }
+  }, [hasMore, loadingMore, filteredProducts.length, loadMoreProducts])
+
+  const loadInitialProducts = async () => {
+    try {
+      setLoading(true)
+      isLoadingRef.current = true
+      console.log("Loading initial products (page 0)")
+
+      const response = await fetch(
+        `https://shop.creative.lk/api/products/filter?minPrice=0.00&maxPrice=999000.00&brand=PNY&page=0&size=10`,
+      )
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+
+      const data = await response.json()
+      const newProducts = data.content || []
+
+      console.log(`✅ Loaded page 0: ${newProducts.length} products`)
+
+      setProducts(newProducts)
+      setCurrentPage(0)
+      setTotalPages(data.totalPages || 0)
+
+      // Check if there are more pages available
+      const hasMorePages = data.totalPages ? 1 < data.totalPages : newProducts.length === 10
+      setHasMore(hasMorePages)
+
+      console.log(`📊 Total pages available: ${data.totalPages}, Has more: ${hasMorePages}`)
+    } catch (error) {
+      console.error("❌ Error loading initial products:", error)
+    } finally {
+      setLoading(false)
+      isLoadingRef.current = false
+    }
   }
 
   const formatPrice = (price: number) => {
@@ -265,16 +262,14 @@ export default function ProductCatalog() {
           </div>
         </div>
       </div>
-       {/* Section Header */}
+
+      {/* Section Header */}
       <div className="text-start mb-16 px-6 p-8 md:px-10 lg:px-20">
-        <h2 className="text-4xl md:text-5xl font-bold text-black text-center md:text-left">
-          AUDIO SERIES
-        </h2>
+        <h2 className="text-4xl md:text-5xl font-bold text-black text-center md:text-left">AUDIO SERIES</h2>
         <p className="text-lg  text-gray-600 mt-6 text-justify md:text-left">
-          Immerse yourself in crystal-clear sound with Havit&apos;s Audio
-          Series. From powerful Bluetooth speakers to high-fidelity headphones
-          and true wireless earbuds, experience seamless audio whether
-          you&apos;re at home, outdoors, or on the go.
+          Immerse yourself in crystal-clear sound with Havit&apos;s Audio Series. From powerful Bluetooth speakers to
+          high-fidelity headphones and true wireless earbuds, experience seamless audio whether you&apos;re at home,
+          outdoors, or on the go.
         </p>
       </div>
 
@@ -366,8 +361,6 @@ export default function ProductCatalog() {
                         )}
                       </div>
                     </div>
-                    
-                    
                   </div>
                 </div>
               ))}
@@ -413,7 +406,7 @@ export default function ProductCatalog() {
                 <Search className="h-16 w-16 text-gray-400" />
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">No products found</h3>
-              <p className="text-gray-600 mb-6">We couldn't find any products matching your search criteria.</p>
+              <p className="text-gray-600 mb-6">We couldn&apos;t find any products matching your search criteria.</p>
               <button
                 onClick={() => setSearchTerm("")}
                 className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
