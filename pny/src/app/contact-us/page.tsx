@@ -83,7 +83,7 @@ const ContactPage = () => {
             </h2>
             <div className="flex space-x-4">
               <a
-                href="https://www.facebook.com/pnysrilanka"
+                href="https://www.facebook.com/pnytechnologies.lk"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-blue-600 transition-colors"
