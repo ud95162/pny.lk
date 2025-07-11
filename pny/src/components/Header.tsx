@@ -79,7 +79,7 @@ const Header = () => {
               to="solutions"
               smooth={true}
               duration={600}
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
+              className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
               title='Solutions'
             >
               Solutions
@@ -87,7 +87,7 @@ const Header = () => {
           ) : (
             <Link
               href="/#solutions"
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+              className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition"
               title='Solutions'
             >
               Solutions
@@ -96,7 +96,7 @@ const Header = () => {
           
           <Link
             href="/products"
-            className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+            className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition"
             title='All Products'
           >
             Products
@@ -107,7 +107,7 @@ const Header = () => {
               to="shop"
               smooth={true}
               duration={600}
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
+              className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition cursor-pointer"
               title='Pc Components Shop'
             >
               Shop
@@ -115,7 +115,7 @@ const Header = () => {
           ) : (
             <Link
               href="/#shop"
-              className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+              className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition"
               title='Pc Components Shop'
             >
               Shop
@@ -124,7 +124,7 @@ const Header = () => {
           
           <Link
             href="/contact-us"
-            className="font-['Roboto'] font-semibold text-[16px] hover:text-gray-300 transition"
+            className="font-roboto font-semibold text-[16px] hover:text-gray-300 transition"
             title='Contact With Us'
           >
             Contact
@@ -135,7 +135,7 @@ const Header = () => {
         <div className="hidden md:block">
           <Link
             href="/become-dealer"
-            className="inline-block z-10 font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
+            className="inline-block z-10 font-roboto font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
             title='Register as Dealer '
           >
             Become Dealer
@@ -173,7 +173,7 @@ const Header = () => {
               smooth={true}
               duration={600}
               onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition cursor-pointer py-2"
+              className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition cursor-pointer py-2"
             >
               Solutions
             </ScrollLink>
@@ -181,7 +181,7 @@ const Header = () => {
             <Link
               href="/#solutions"
               onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
+              className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
             >
               Solutions
             </Link>
@@ -190,7 +190,7 @@ const Header = () => {
           <Link
             href="/products"
             onClick={closeMobileMenu}
-            className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
+            className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
           >
             Products
           </Link>
@@ -201,7 +201,7 @@ const Header = () => {
               smooth={true}
               duration={600}
               onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition cursor-pointer py-2"
+              className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition cursor-pointer py-2"
             >
               Support
             </ScrollLink>
@@ -209,7 +209,7 @@ const Header = () => {
             <Link
               href="/#support"
               onClick={closeMobileMenu}
-              className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
+              className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
             >
               Support
             </Link>
@@ -218,7 +218,7 @@ const Header = () => {
           <Link
             href="/contact-us"
             onClick={closeMobileMenu}
-            className="block font-['Roboto'] font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
+            className="block font-roboto font-semibold text-[16px] text-white hover:text-gray-300 transition py-2"
           >
             Contact
           </Link>
@@ -226,7 +226,7 @@ const Header = () => {
             <Link
               href="/become-dealer"
               onClick={closeMobileMenu}
-              className="block w-full text-center font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
+              className="block w-full text-center font-roboto font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow transform transition-transform duration-300 ease-in-out hover:scale-105"
             >
               Become Dealer
             </Link>

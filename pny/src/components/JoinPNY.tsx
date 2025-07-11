@@ -14,7 +14,7 @@ const JoinPNY = () => {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-16 py-24 min-h-[500px] flex flex-col justify-center">
         <div className="max-w-3xl text-center md:text-left">
-          <h2 className="text-white text-4xl md:text-5xl font-bold mb-6 font-['Roboto',sans-serif]">
+          <h2 className="text-white text-4xl md:text-5xl font-bold mb-6 font-roboto">
             JOIN THE PNY FAMILY
           </h2>
           <p className="text-gray-200 text-lg mb-10 leading-relaxed max-w-2xl mx-auto md:mx-0">

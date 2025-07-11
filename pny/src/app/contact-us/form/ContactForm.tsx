@@ -13,11 +13,12 @@ const ContactForm = () => {
   });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    setIsSubmitting(true);
     try {
       const response = await fetch(
         "/api/send-contact-email",
@@ -37,6 +38,8 @@ const ContactForm = () => {
     } catch (err) {
       console.error("Submit error:", err);
       alert("❌ Something went wrong. Check console.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -122,9 +125,10 @@ const ContactForm = () => {
         </div>
         <button
           type="submit"
-          className="border-2 border-blue-600 text-blue-600 font-medium py-2 px-3 rounded-md hover:bg-blue-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ml-auto block"
+          disabled={isSubmitting}
+          className={`border-2 border-blue-600 text-blue-600 font-medium py-2 px-3 rounded-md hover:bg-blue-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ml-auto block ${isSubmitting ? "opacity-50 cursor-not-allowed" : ""}`}
         >
-          Submit Message
+          {isSubmitting ? "Submitting..." : "Submit Message"}
         </button>
       </form>
       <SuccessMsgModal

@@ -7,10 +7,10 @@ const Solutions = () => {
     >
       <div className="mx-auto">
         <div className="text-center mb-8 md:mb-12">
-          <p className="font-['Roboto'] font-medium text-lg sm:text-xl md:text-[24px] text-[#919191] tracking-wider mb-2">
+          <p className="font-roboto font-medium text-lg sm:text-xl md:text-[24px] text-[#919191] tracking-wider mb-2">
             EXPLORE
           </p>
-          <h2 className="font-['Roboto'] text-2xl sm:text-3xl md:text-4xl font-bold text-[#606060]">
+          <h2 className="font-roboto text-2xl sm:text-3xl md:text-4xl font-bold text-[#606060]">
             OUR SOLUTIONS
           </h2>
         </div>
@@ -20,10 +20,10 @@ const Solutions = () => {
             <div className="flex flex-col md:flex-row relative group max-h-[240px] sm:min-h-[280px] md:min-h-[280px]">
               <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%] ">
                 <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8 bg-white sm:bg-transparent">
-                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0 ">
+                  <h3 className="font-roboto font-semibold text-lg md:text-[20px] mb-0 ">
                     Consumer
                   </h3>
-                  <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
+                  <p className="font-roboto font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
                     PRODUCTS
                   </p>
                   <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
@@ -55,10 +55,10 @@ const Solutions = () => {
             <div className="flex flex-col md:flex-row relative group max-h-[240px] sm:min-h-[280px] md:min-h-[280px]">
               <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%]">
                 <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8 bg-white sm:bg-transparent ">
-                  <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0">
+                  <h3 className="font-roboto font-semibold text-lg md:text-[20px] mb-0">
                     Professional
                   </h3>
-                  <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
+                  <p className="font-roboto font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
                     PNY PRO
                   </p>
                   <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
@@ -92,10 +92,10 @@ const Solutions = () => {
           <div className="flex flex-col md:flex-row relative group max-h-[240px] sm:min-h-[280px] md:min-h-[280px]">
             <div className="px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 flex flex-col justify-center flex-1 z-10 w-full md:max-w-[62%] ">
               <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 px-2 sm:py-2 sm:px-4 md:py-3 md:px-8 bg-white sm:bg-transparent">
-                <h3 className="font-['Roboto'] font-semibold text-lg md:text-[20px] mb-0 ">
+                <h3 className="font-roboto font-semibold text-lg md:text-[20px] mb-0 ">
                   Gaming
                 </h3>
-                <p className="font-['Roboto'] font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
+                <p className="font-roboto font-normal text-xs sm:text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-5">
                   UNCOMPROMISING QUALITY
                 </p>
                 <p className="text-gray-700 mb-4 md:mb-6 text-xs sm:text-sm leading-relaxed">
@@ -154,10 +154,10 @@ const Solutions = () => {
             </div>
             <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-center flex-1 z-10 ">
               <div className="group-hover:bg-white rounded-lg duration-700 group-hover:scale-110 py-2 md:py-3 px-4 md:px-8 bg-white sm:bg-transparent text-left md:text-left">
-                <h3 className="font-['Roboto'] font-semibold text-xl md:text-[24px] mb-2 ">
+                <h3 className="font-roboto font-semibold text-xl md:text-[24px] mb-2 ">
                   Gaming
                 </h3>
-                <p className="font-['Roboto'] font-normal text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-4">
+                <p className="font-roboto font-normal text-sm md:text-[16px] text-gray-500 uppercase tracking-wider mb-3 md:mb-4">
                   UNCOMPROMISING QUALITY
                 </p>
                 <p className="text-gray-700 mb-4 md:mb-6 ">

@@ -215,9 +215,9 @@ export default function ProductCatalog() {
     }
   }
 
-  const formatPrice = (price: number) => {
-    return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price"
-  }
+  // const formatPrice = (price: number) => {
+  //   return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price"
+  // }
 
   const navigateToDetails = (id: number) => () => {
     router.push(`/products/${id}`)
@@ -340,27 +340,27 @@ export default function ProductCatalog() {
                     )}
 
                     {/* Price and Stock */}
-                    <div className="flex items-center justify-between mt-8">
-                      <div>
-                        <span className="text-lg font-bold text-gray-900">{formatPrice(product.price)}</span>
-                        {product.discountPrice > 0 && (
-                          <span className="text-md text-gray-500 line-through ml-2">
-                            Rs. {product.discountPrice.toLocaleString()}
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs">
-                        {product.inStock ? (
-                          <span className="text-green-700 bg-green-100 px-2 py-1 rounded-full font-medium">
-                            In Stock
-                          </span>
-                        ) : (
-                          <span className="text-red-700 bg-red-100 px-2 py-1 rounded-full font-medium">
-                            Out of Stock
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                    {/*<div className="flex items-center justify-between mt-8">*/}
+                    {/*  <div>*/}
+                    {/*    <span className="text-lg font-bold text-gray-900">{formatPrice(product.price)}</span>*/}
+                    {/*    {product.discountPrice > 0 && (*/}
+                    {/*      <span className="text-md text-gray-500 line-through ml-2">*/}
+                    {/*        Rs. {product.discountPrice.toLocaleString()}*/}
+                    {/*      </span>*/}
+                    {/*    )}*/}
+                    {/*  </div>*/}
+                    {/*  <div className="text-xs">*/}
+                    {/*    {product.inStock ? (*/}
+                    {/*      <span className="text-green-700 bg-green-100 px-2 py-1 rounded-full font-medium">*/}
+                    {/*        In Stock*/}
+                    {/*      </span>*/}
+                    {/*    ) : (*/}
+                    {/*      <span className="text-red-700 bg-red-100 px-2 py-1 rounded-full font-medium">*/}
+                    {/*        Out of Stock*/}
+                    {/*      </span>*/}
+                    {/*    )}*/}
+                    {/*  </div>*/}
+                    {/*</div>*/}
                   </div>
                 </div>
               ))}

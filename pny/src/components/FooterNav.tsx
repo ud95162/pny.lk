@@ -50,11 +50,11 @@ const FooterNav = () => {
   ];
 
   const socialLinks = [
-    { icon: FacebookIcon, href: "#", label: "Facebook" },
-    { icon: TwitterIcon, href: "#", label: "Twitter" },
-    { icon: YoutubeIcon, href: "#", label: "YouTube" },
-    { icon: LinkedinIcon, href: "#", label: "LinkedIn" },
-    { icon: InstagramIcon, href: "#", label: "Instagram" },
+    { icon: FacebookIcon, href: "https://web.facebook.com/pnysrilanka", label: "Facebook" },
+    { icon: TwitterIcon, href: "https://x.com/PNYTechnologies?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor", label: "Twitter" },
+    { icon: YoutubeIcon, href: "https://www.youtube.com/user/pnyasia", label: "YouTube" },
+    { icon: LinkedinIcon, href: "https://www.linkedin.com/company/pny-technologies/", label: "LinkedIn" },
+    { icon: InstagramIcon, href: "https://www.instagram.com/pnytechnologies.lk/", label: "Instagram" },
   ];
 
   const handleScrollToWhyPNY = () => {

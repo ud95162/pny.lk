@@ -31,10 +31,10 @@ const PCComponents = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="font-['Roboto'] font-medium text-[18px] text-[#919191] tracking-wider mb-2">
+          <p className="font-roboto font-medium text-[18px] text-[#919191] tracking-wider mb-2">
             SHOP
           </p>
-          <h2 className="font-['Roboto'] text-4xl font-bold text-[#606060]">
+          <h2 className="font-roboto text-4xl font-bold text-[#606060]">
             PC COMPONENTS
           </h2>
         </div>
@@ -59,13 +59,13 @@ const PCComponents = () => {
 
               {/* Text Content */}
               <div className="pt-46">
-                <h3 className="font-['Roboto'] font-regular text-[30px]  text-black mb-1">
+                <h3 className="font-roboto font-regular text-[30px]  text-black mb-1">
                   {product.title}
                 </h3>
-                <p className="font-['Roboto'] text-[15px] text-gray-500 font-regular mb-6 ">
+                <p className="font-roboto text-[15px] text-gray-500 font-regular mb-6 ">
                   {product.subtitle}
                 </p>
-                <p className="font-['Roboto'] text-[14px]  text-gray-600 mb-6">
+                <p className="font-roboto text-[14px]  text-gray-600 mb-6">
                   {product.description}
                 </p>
                 <Link href={'/products'}>

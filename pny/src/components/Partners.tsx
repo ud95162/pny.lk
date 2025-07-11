@@ -41,7 +41,7 @@ const Partners = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <p className="text-gray-500 text-sm tracking-wider mb-2">OUR</p>
-          <h2 className="text-4xl font-bold text-gray-600 font-['Roboto',sans-serif]">
+          <h2 className="text-4xl font-bold text-gray-600 font-roboto">
             PARTNERS |{' '}
             <span className="text-gray-500">AUTHORIZED RESELLERS</span>
           </h2>

@@ -14,7 +14,7 @@ const WhyPNY = () => {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 py-24 min-h-[500px] flex flex-col justify-center">
         <div className="max-w-2xl text-center md:text-center lg:text-left">
-          <h2 className="text-white text-4xl md:text-5xl font-bold mb-4 font-['Roboto',sans-serif]">
+          <h2 className="text-white text-4xl md:text-5xl font-bold mb-4 font-roboto">
             WHY PNY?
           </h2>
           <h3 className="text-white text-xl md:text-2xl mb-6 font-['Helvetica',sans-serif]">
@@ -27,7 +27,7 @@ const WhyPNY = () => {
             distributors.
           </p>
             <button
-            className="font-['Roboto'] font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-sm transform transition-transform duration-300 ease-in-out hover:scale-105"
+            className="font-roboto font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-sm transform transition-transform duration-300 ease-in-out hover:scale-105"
             onClick={() => window.location.href = '/about-us'}
             >
             Learn More

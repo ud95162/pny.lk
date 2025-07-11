@@ -224,9 +224,10 @@ const DealerRegistrationForm = () => {
                 </button>
                 <button
                   type="submit"
-                  className="ml-auto px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                  disabled={methods.formState.isSubmitting}
+                  className={`ml-auto px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 ${methods.formState.isSubmitting ? "opacity-50 cursor-not-allowed" : ""}`}
                 >
-                  Submit Registration
+                  {methods.formState.isSubmitting ? "Submitting..." : "Submit Registration"}
                 </button>
               </div>
             )}

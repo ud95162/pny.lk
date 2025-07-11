@@ -83,10 +83,10 @@ const Hero = () => {
         )}
         </div>
         {/* Text Content */}
-        <h1 className="font-['Roboto'] font-semibold text-2xl leading-tight sm:text-[40px] sm:leading-normal">
+        <h1 className="font-roboto font-semibold text-2xl leading-tight sm:text-[40px] sm:leading-normal">
         {banners[current].heading}
         </h1>
-        <p className="font-['Roboto'] font-medium text-sm leading-relaxed sm:text-[16px] sm:leading-normal max-w-xs sm:max-w-2xl">
+        <p className="font-roboto font-medium text-sm leading-relaxed sm:text-[16px] sm:leading-normal max-w-xs sm:max-w-2xl">
         {banners[current].subheading}
         </p>
         <Link

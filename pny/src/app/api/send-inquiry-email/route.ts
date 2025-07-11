@@ -1,25 +1,25 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-// // Create Nodemailer transporter with Lanka Host SMTP settings
-// const transporter = nodemailer.createTransport({
-//   host: process.env.SMTP_HOST ,
-//   port: parseInt(process.env.SMTP_PORT || '465', 10),
-//   secure: true,
-//   auth: {
-//     user: process.env.EMAIL_USER,
-//     pass: process.env.EMAIL_PASSWORD
-//   }
-// });
-
-// Create Nodemailer transporter with Gmail 
+// Create Nodemailer transporter with Lanka Host SMTP settings
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  host: process.env.SMTP_HOST ,
+  port: parseInt(process.env.SMTP_PORT || '465', 10),
+  secure: false,
   auth: {
     user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASSWORD,
-  },
+    pass: process.env.EMAIL_PASSWORD
+  }
 });
+
+// Create Nodemailer transporter with Gmail 
+// const transporter = nodemailer.createTransport({
+//   service: 'gmail',
+//   auth: {
+//     user: process.env.EMAIL_USER,
+//     pass: process.env.EMAIL_PASSWORD,
+//   },
+// });
 
 export async function POST(request: Request) {
   try {

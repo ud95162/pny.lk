@@ -53,9 +53,9 @@ const ProductDetail = () => {
 
   const VISIBLE_THUMBNAILS = 4
 
-  const formatPrice = (price: number) => {
-    return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price"
-  }
+  // const formatPrice = (price: number) => {
+  //   return price > 0 ? `Rs. ${price.toLocaleString()}` : "Contact for Price"
+  // }
 
   const unescapeHTML = (str: string | undefined) => {
     if (!str) return ""
@@ -189,7 +189,7 @@ const ProductDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 mt-22 max-w-7xl mx-auto">
+    <div className="min-h-screen  mt-22 max-w-7xl mx-auto">
       <main className="pb-16">
         <div className="container mx-auto px-4">
           {/* Product Header */}
@@ -197,7 +197,7 @@ const ProductDetail = () => {
             <div className="pt-4 border-t border-white/20 ">
               <button
                 onClick={handleBackToShop}
-                className="block text-center font-['Roboto'] border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
+                className="block text-center font-roboto border border-gray-200 font-semibold text-[16px] bg-white text-black px-[20px] py-[11px] rounded-[6px] shadow-lg transform transition-transform duration-300 ease-in-out hover:scale-105"
               >
                 Back to Products
               </button>
@@ -312,42 +312,42 @@ const ProductDetail = () => {
                 />
 
                 {/* Stock Status */}
-                <div className="mb-4">
-                  {product.inStock ? (
-                    <span className="text-green-700 bg-green-100 px-3 py-1 rounded-full font-medium text-sm">
-                      In Stock
-                    </span>
-                  ) : (
-                    <span className="text-red-700 bg-red-100 px-3 py-1 rounded-full font-medium text-sm">
-                      Out of Stock
-                    </span>
-                  )}
-                </div>
+                {/*<div className="mb-4">*/}
+                {/*  {product.inStock ? (*/}
+                {/*    <span className="text-green-700 bg-green-100 px-3 py-1 rounded-full font-medium text-sm">*/}
+                {/*      In Stock*/}
+                {/*    </span>*/}
+                {/*  ) : (*/}
+                {/*    <span className="text-red-700 bg-red-100 px-3 py-1 rounded-full font-medium text-sm">*/}
+                {/*      Out of Stock*/}
+                {/*    </span>*/}
+                {/*  )}*/}
+                {/*</div>*/}
               </div>
 
               {/* Pricing */}
               <div className=" rounded-lg">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    {product.discountPrice > 0 ? (
-                      <div className="space-y-2">
-                        <span className="text-2xl font-bold text-red-600">
-                          Rs. {product.discountPrice.toLocaleString()}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-lg text-gray-500 line-through">
-                            Rs. {product.price.toLocaleString()}
-                          </span>
-                          <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">
-                            {Math.round(((product.price - product.discountPrice) / product.price) * 100)}% OFF
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <span className="text-2xl font-bold text-gray-900">{formatPrice(product.price)}</span>
-                    )}
-                  </div>
-                </div>
+                {/*<div className="flex items-center justify-between mb-4">*/}
+                {/*  <div>*/}
+                {/*    {product.discountPrice > 0 ? (*/}
+                {/*      <div className="space-y-2">*/}
+                {/*        <span className="text-2xl font-bold text-red-600">*/}
+                {/*          Rs. {product.discountPrice.toLocaleString()}*/}
+                {/*        </span>*/}
+                {/*        <div className="flex items-center gap-2">*/}
+                {/*          <span className="text-lg text-gray-500 line-through">*/}
+                {/*            Rs. {product.price.toLocaleString()}*/}
+                {/*          </span>*/}
+                {/*          <span className="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-medium">*/}
+                {/*            {Math.round(((product.price - product.discountPrice) / product.price) * 100)}% OFF*/}
+                {/*          </span>*/}
+                {/*        </div>*/}
+                {/*      </div>*/}
+                {/*    ) : (*/}
+                {/*      <span className="text-2xl font-bold text-gray-900">{formatPrice(product.price)}</span>*/}
+                {/*    )}*/}
+                {/*  </div>*/}
+                {/*</div>*/}
 
                 {/* inquire now */}
                 <button

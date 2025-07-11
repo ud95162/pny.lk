@@ -7,7 +7,7 @@ const FooterBottom = () => {
         <div className="text-sm">
           © {currentYear} PNY Technologies Inc. All rights reserved.
           <br />
-          100 Jefferson Road, Parsippany, New Jersey 07054 US
+
         </div>
         <div className="flex items-center space-x-6">
           <a
